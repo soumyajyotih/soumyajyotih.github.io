@@ -1,0 +1,6 @@
+{{- $hl := site.Params.highlightAuthor -}}
+<li class="pub" data-search="{{ lower (printf "%s %s %s %d" .authors (.title | plainify) (.venue | plainify) .year) }}">
+  <div class="pub-authors">{{ if $hl }}{{ replace .authors $hl (printf "<strong>%s</strong>" $hl) | safeHTML }}{{ else }}{{ .authors }}{{ end }}</div>
+  <div class="pub-title">{{ with .url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ .title | safeHTML }}{{ with .url }}</a>{{ end }}</div>
+  <div class="pub-venue">{{ .venue | safeHTML }}</div>
+</li>

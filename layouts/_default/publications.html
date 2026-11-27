@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{ $pubs := hugo.Data.publications }}
+{{ $other := hugo.Data.other_pubs }}
+{{ $years := slice }}
+{{ range $pubs }}{{ $years = $years | append .year }}{{ end }}
+{{ $years = $years | uniq }}
+<div class="wrap page">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <div class="pub-tools">
+    <input type="search" id="pub-filter" placeholder="Filter {{ len $pubs }} articles by author, title, journal …" aria-label="Filter publications">
+    <nav class="years" aria-label="Years">
+      {{ range $years }}<a href="#y{{ . }}">{{ . }}</a>{{ end }}
+      <a href="#preprints">Preprints</a><a href="#chapters">Chapters</a><a href="#theses">Theses</a>
+    </nav>
+  </div>
+  <p id="pub-empty" class="muted" hidden>No publications match.</p>
+  {{ range $years }}
+    {{ $y := . }}
+    <section class="pub-year" id="y{{ $y }}">
+      <h2>{{ $y }}</h2>
+      <ol class="pubs">{{ range where $pubs "year" $y }}{{ partial "pub.html" . }}{{ end }}</ol>
+    </section>
+  {{ end }}
+  {{ with $other.preprints }}
+  <section class="pub-year" id="preprints">
+    <h2>Preprints</h2>
+    <ol class="pubs">{{ range . }}{{ partial "pub.html" . }}{{ end }}</ol>
+  </section>
+  {{ end }}
+  <section class="pub-year" id="chapters">
+    <h2>Book chapters</h2>
+    <ol class="pubs">{{ range $other.chapters }}{{ partial "pub.html" . }}{{ end }}</ol>
+  </section>
+  <section class="pub-year" id="theses">
+    <h2>Theses</h2>
+    <ol class="pubs">{{ range $other.theses }}{{ partial "pub.html" . }}{{ end }}</ol>
+  </section>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('pub-filter'); if (!box) return;
+  var items = document.querySelectorAll('.pub'), secs = document.querySelectorAll('.pub-year'), empty = document.getElementById('pub-empty');
+  box.addEventListener('input', function () {
+    var q = box.value.toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
+    items.forEach(function (li) { var ok = q.every(function (w) { return li.dataset.search.indexOf(w) > -1; }); li.hidden = !ok; if (ok) shown++; });
+    secs.forEach(function (s) { s.hidden = !s.querySelector('.pub:not([hidden])'); });
+    empty.hidden = shown > 0;
+  });
+})();
+</script>
+{{ end }}

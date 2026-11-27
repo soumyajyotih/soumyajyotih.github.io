@@ -1,0 +1,42 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap hero-inner profile">
+    <div class="hero-text">
+      <p class="eyebrow">{{ site.Params.institute }} · {{ site.Params.university }}</p>
+      <h1>{{ site.Title }}</h1>
+      <p class="role-line">{{ site.Params.subtitle }} · <a href="{{ site.Params.groupURL }}">{{ site.Params.group }}</a></p>
+      <div class="lead">{{ .Content }}</div>
+      <p class="hero-actions">
+        <a class="btn" href="{{ "research/" | relURL }}">Research</a>
+        <a class="btn btn-ghost" href="{{ "publications/" | relURL }}">Publications</a>
+        <a class="btn btn-ghost" href="{{ site.Params.scholar }}" rel="noopener">Google Scholar</a>
+      </p>
+    </div>
+    <figure class="portrait">
+      <img src="{{ "images/haldar.jpg" | relURL }}" alt="Portrait of {{ site.Title }}" width="600" height="783">
+    </figure>
+  </div>
+</section>
+
+<section class="wrap block two-col">
+  <div>
+    <h2 class="section-title">Recent publications</h2>
+    <ol class="pubs compact">
+      {{ range first site.Params.homePublications hugo.Data.publications }}{{ partial "pub.html" . }}{{ end }}
+    </ol>
+    <p><a href="{{ "publications/" | relURL }}">All publications →</a></p>
+  </div>
+  <div>
+    <h2 class="section-title">Research interests</h2>
+    <ul class="interests">
+      {{ range .Params.interests }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{ with .Params.news }}
+    <h2 class="section-title">News</h2>
+    <ul class="news">
+      {{ range . }}<li><span class="news-date">{{ .date }}</span> {{ .text | markdownify }}</li>{{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

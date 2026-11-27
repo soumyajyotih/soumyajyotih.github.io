@@ -1,0 +1,59 @@
+# Personal homepage of Dr. Soumyajyoti Haldar
+# Build:   hugo --minify          (output in public/)
+# Preview: hugo server            (http://localhost:1313/)
+
+baseURL = "https://www.soumyajyoti.com/"
+locale = "en"
+title = "Soumyajyoti Haldar"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  subtitle = "Senior Research Scientist / Lecturer"
+  group = "Spintronics Theory Group (Prof. S. Heinze)"
+  groupURL = "https://www.itap.uni-kiel.de/theo-physik/heinze/"
+  institute = "Institute of Theoretical Physics and Astrophysics"
+  instituteURL = "https://www.itap.uni-kiel.de/"
+  university = "Kiel University"
+  universityURL = "https://www.uni-kiel.de/"
+  description = "Soumyajyoti Haldar, computational condensed matter physicist at Kiel University: first-principles theory of noncollinear magnetism, magnetic skyrmions and 2D magnets."
+  email = "haldar@physik.uni-kiel.de"
+  scholar = "https://scholar.google.com/citations?user=70jzq04AAAAJ&hl=en"
+  orcid = "https://orcid.org/0000-0002-3161-4326"
+  github = "https://github.com/soumyajyotih"
+  highlightAuthor = "S. Haldar"
+  homePublications = 5
+
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 1
+[[menus.main]]
+  name = "Research"
+  pageRef = "/research"
+  weight = 2
+[[menus.main]]
+  name = "Publications"
+  pageRef = "/publications"
+  weight = 3
+[[menus.main]]
+  name = "CV"
+  pageRef = "/cv"
+  weight = 4
+[[menus.main]]
+  name = "Teaching"
+  pageRef = "/teaching"
+  weight = 5
+[[menus.main]]
+  name = "Contact"
+  pageRef = "/contact"
+  weight = 6
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+[module.hugoVersion]
+  min = "0.158.0"

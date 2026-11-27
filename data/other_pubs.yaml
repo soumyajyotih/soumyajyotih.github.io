@@ -1,0 +1,30 @@
+preprints:
+- year: 2026
+  authors: F. Nickel, S. Haldar, M. Gutzeit, and S. Heinze
+  title: Topological and spin-orbit effects on orbital moments in ultra-thin magnetic films
+  venue: arXiv:2608.30642 (2026).
+  url: https://arxiv.org/abs/2608.30642
+chapters:
+- year: 2016
+  authors: S. Haldar and B. Sanyal
+  title: Defects in Graphene and its Derivatives
+  venue: 'In: <i>Recent Advances in Graphene Research</i>, ed. P. K. Nayak (InTech, 2016).'
+  url: https://doi.org/10.5772/64297
+- year: 2012
+  authors: S. Haldar, S. Bhandary, P. Chandrachud, et al.
+  title: Ab initio studies on the hydrogenation at the edges and bulk of graphene
+  venue: 'In: <i>GraphITA 2011</i>, eds. L. Ottaviano and V. Morandi (Springer, 2012), pp. 203–208.'
+  url: https://doi.org/10.1007/978-3-642-20644-3_25
+theses:
+- year: 2016
+  authors: S. Haldar
+  title: Influence of defects and impurities on the properties of 2D materials
+  venue: PhD thesis, Uppsala University (2016).
+- year: 2014
+  authors: S. Haldar
+  title: 'Fe adatoms on 2D surfaces: Influence of defects and interfaces'
+  venue: Licentiate thesis, Uppsala University (2014).
+- year: 2009
+  authors: S. Haldar
+  title: Simulation studies of defects in semiconductor clusters
+  venue: M.Sc. thesis, University of Pune (2009).

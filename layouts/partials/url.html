@@ -1,0 +1,4 @@
+{{- /* Root-relative paths from data files ("/images/x.jpg") -> site-relative URL; external URLs unchanged. */ -}}
+{{- $u := . -}}
+{{- if hasPrefix . "/" -}}{{- $u = relURL (strings.TrimPrefix "/" .) -}}{{- end -}}
+{{- return $u -}}

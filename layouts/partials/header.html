@@ -1,0 +1,22 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ "" | relURL }}">
+      <span class="brand-text">
+        <span class="brand-title">{{ site.Title }}</span>
+        <span class="brand-sub">{{ site.Params.subtitle }} · {{ site.Params.university }}</span>
+      </span>
+    </a>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label">Menu</label>
+      <ul>
+        {{ $current := . }}
+        {{ range site.Menus.main }}
+          <li><a href="{{ .URL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+  </nav>
+</header>
