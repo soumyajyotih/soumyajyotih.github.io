@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Regenerate data/publications.yaml and the chapter list from ORCID (+ Crossref for authors).
+"""Regenerate data/publications.yaml, the chapter list and the journal summary from ORCID (+ Crossref for authors).
 
     python3 tools/orcid.py                    # fetch ORCID + Crossref (needs internet)
     python3 tools/orcid.py --from-json x.json # offline: rows [year, type, title, journal, doi, "A; B", vol, page]
+    python3 tools/orcid.py --summary-only     # after editing data/impact_factors.yaml: rebuild the journal summary only
 
 Only the standard library and PyYAML are needed. Edit the tables below to fix
 titles (subscripts), skip duplicates, or rename journals; never edit the
@@ -109,7 +110,12 @@ def fix_title(t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from-json")
+    ap.add_argument("--summary-only", action="store_true", help="only rebuild the journal summary from data/publications.yaml")
     a = ap.parse_args()
+    if a.summary_only:
+        write_summary(yaml.safe_load(open(ROOT / "data" / "publications.yaml")))
+        print("journal summary rebuilt")
+        return
     rows = json.load(open(a.from_json)) if a.from_json else fetch()
 
     articles, chapters = [], []
@@ -122,6 +128,7 @@ def main():
         if typ == "journal-article":
             venue = journal + (f" <b>{vol}</b>" if vol else "") + (f", {page}" if page else "") + f" ({year})."
             e["venue"] = venue
+            e["journal"] = journal
         else:
             e["venue"] = CHAPTER_VENUES.get(doi, f"In: <i>{journal}</i> ({year}).")
         if doi:
@@ -136,7 +143,53 @@ def main():
     other = yaml.safe_load(open(ROOT / "data" / "other_pubs.yaml"))
     other["chapters"] = chapters
     dump(other, "other_pubs.yaml")
+    write_summary(articles)
     print(f"{len(articles)} articles, {len(chapters)} chapters written")
+
+
+def site_author():
+    """highlightAuthor from hugo.toml (e.g. "S. Haldar"), used for the first-author count."""
+    m = re.search(r'highlightAuthor\s*=\s*"([^"]+)"', (ROOT / "hugo.toml").read_text())
+    return m.group(1) if m else "S. Haldar"
+
+
+def write_summary(articles):
+    """Per-journal paper counts + impact factors -> data/journal_summary.yaml (sorted by IF, high to low).
+    New journals are appended to data/impact_factors.yaml with null so only the number needs filling in."""
+    ifp = ROOT / "data" / "impact_factors.yaml"
+    text = ifp.read_text()
+    ifs = yaml.safe_load(text) or {}
+    table = ifs.get("journals") or {}
+    counts = {}
+    for a in articles:
+        counts[a["journal"]] = counts.get(a["journal"], 0) + 1
+    missing = [j for j in counts if j not in table]
+    if missing:
+        add = "".join(f'  {json.dumps(j, ensure_ascii=False)}: null   # TODO: add impact factor\n' for j in sorted(missing))
+        ifp.write_text(text.rstrip("\n") + "\n" + add)
+        for j in missing:
+            table[j] = None
+    unfilled = sorted(j for j in counts if table.get(j) is None)
+    if unfilled:
+        print("note: no impact factor yet for: " + "; ".join(unfilled) + "  (edit data/impact_factors.yaml)", file=sys.stderr)
+    abp = ROOT / "data" / "journal_abbrev.yaml"
+    abtext = abp.read_text() if abp.exists() else ""
+    abbrev = yaml.safe_load(abtext) or {}
+    new_ab = [j for j in counts if j not in abbrev]
+    if new_ab:
+        abp.write_text(abtext.rstrip("\n") + "\n" + "".join(f"{json.dumps(j, ensure_ascii=False)}: {json.dumps(j, ensure_ascii=False)}\n" for j in sorted(new_ab)))
+        for j in new_ab:
+            abbrev[j] = j
+    rows = [dict(journal=j, abbrev=abbrev.get(j, j), count=n, impact_factor=table.get(j)) for j, n in counts.items()]
+    # table (impact factors visible): highest IF first
+    rows.sort(key=lambda r: (r["impact_factor"] is None, -(r["impact_factor"] or 0), -r["count"], r["journal"].lower()))
+    # chips (no IF shown): most papers first, ties by IF
+    chips = sorted(rows, key=lambda r: (-r["count"], r["impact_factor"] is None, -(r["impact_factor"] or 0), r["journal"].lower()))
+    first = sum(1 for a in articles if a["authors"].startswith(site_author()))
+    out = dict(source=ifs.get("source", ""), total=sum(counts.values()), journals=len(counts),
+               first_author=first, since=min(a["year"] for a in articles),
+               rows=rows, chips=[dict(journal=r["journal"], abbrev=r["abbrev"], count=r["count"], impact_factor=r["impact_factor"]) for r in chips])
+    yaml.safe_dump(out, open(ROOT / "data" / "journal_summary.yaml", "w"), allow_unicode=True, sort_keys=False, width=1000)
 
 
 if __name__ == "__main__":

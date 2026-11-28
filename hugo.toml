@@ -9,6 +9,7 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "RSS"]
 
 [params]
+  honorific = "Dr."              # shown before the name in header, home heading, tab title, footer
   subtitle = "Senior Research Scientist / Lecturer"
   group = "Spintronics Theory Group (Prof. S. Heinze)"
   groupURL = "https://www.itap.uni-kiel.de/theo-physik/heinze/"

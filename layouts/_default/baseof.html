@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }} · {{ site.Params.subtitle }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ with site.Params.honorific }}{{ . }} {{ end }}{{ site.Title }} · {{ site.Params.subtitle }}{{ else }}{{ .Title }} · {{ with site.Params.honorific }}{{ . }} {{ end }}{{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta name="author" content="{{ site.Title }}">
-  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ with site.Params.honorific }}{{ . }} {{ end }}{{ site.Title }}{{ else }}{{ .Title }} · {{ with site.Params.honorific }}{{ . }} {{ end }}{{ site.Title }}{{ end }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta property="og:image" content="{{ "images/haldar.jpg" | absURL }}">
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
   {{ if .IsHome }}
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"{{ site.Title }}","jobTitle":"{{ site.Params.subtitle }}",
+  {"@context":"https://schema.org","@type":"Person","name":"{{ site.Title }}"{{ with site.Params.honorific }},"honorificPrefix":"{{ . }}"{{ end }},"jobTitle":"{{ site.Params.subtitle }}",
    "affiliation":{"@type":"Organization","name":"{{ site.Params.university }}"},"url":"{{ site.BaseURL }}",
    "image":"{{ "images/haldar.jpg" | absURL }}","sameAs":["{{ site.Params.orcid }}","{{ site.Params.scholar }}","{{ site.Params.github }}"]}
   </script>

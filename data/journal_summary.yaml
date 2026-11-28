@@ -1,0 +1,159 @@
+source: Journal Citation Reports 2026 (2025 Journal Impact Factor), Clarivate
+total: 51
+journals: 19
+first_author: 13
+since: 2010
+rows:
+- journal: Nature Communications
+  abbrev: Nat. Commun.
+  count: 6
+  impact_factor: 18.1
+- journal: Angewandte Chemie International Edition
+  abbrev: Angew. Chem. Int. Ed.
+  count: 1
+  impact_factor: 17.6
+- journal: npj Computational Materials
+  abbrev: npj Comput. Mater.
+  count: 1
+  impact_factor: 13.1
+- journal: Applied Physics Reviews
+  abbrev: Appl. Phys. Rev.
+  count: 1
+  impact_factor: 10.8
+- journal: Nano Letters
+  abbrev: Nano Lett.
+  count: 4
+  impact_factor: 9.1
+- journal: RSC Advances
+  abbrev: RSC Adv.
+  count: 1
+  impact_factor: 6.1
+- journal: Journal of Chemical Theory and Computation
+  abbrev: J. Chem. Theory Comput.
+  count: 1
+  impact_factor: 5.8
+- journal: Scientific Reports
+  abbrev: Sci. Rep.
+  count: 2
+  impact_factor: 4.9
+- journal: Physical Review B
+  abbrev: Phys. Rev. B
+  count: 24
+  impact_factor: 3.9
+- journal: Applied Physics Letters
+  abbrev: Appl. Phys. Lett.
+  count: 1
+  impact_factor: 3.8
+- journal: Chemistry – A European Journal
+  abbrev: Chem. Eur. J.
+  count: 1
+  impact_factor: 3.6
+- journal: The Journal of Physical Chemistry C
+  abbrev: J. Phys. Chem. C
+  count: 1
+  impact_factor: 3.2
+- journal: 'Journal of Physics: Condensed Matter'
+  abbrev: 'J. Phys.: Condens. Matter'
+  count: 1
+  impact_factor: 2.9
+- journal: Nanotechnology
+  abbrev: Nanotechnology
+  count: 1
+  impact_factor: 2.9
+- journal: Physica E
+  abbrev: Physica E
+  count: 1
+  impact_factor: 2.5
+- journal: Solid State Communications
+  abbrev: Solid State Commun.
+  count: 1
+  impact_factor: 2.1
+- journal: physica status solidi (b)
+  abbrev: Phys. Status Solidi B
+  count: 1
+  impact_factor: 1.7
+- journal: Annalen der Physik
+  abbrev: Ann. Phys.
+  count: 1
+  impact_factor: null
+- journal: The Journal of Physical Chemistry A
+  abbrev: J. Phys. Chem. A
+  count: 1
+  impact_factor: null
+chips:
+- journal: Physical Review B
+  abbrev: Phys. Rev. B
+  count: 24
+  impact_factor: 3.9
+- journal: Nature Communications
+  abbrev: Nat. Commun.
+  count: 6
+  impact_factor: 18.1
+- journal: Nano Letters
+  abbrev: Nano Lett.
+  count: 4
+  impact_factor: 9.1
+- journal: Scientific Reports
+  abbrev: Sci. Rep.
+  count: 2
+  impact_factor: 4.9
+- journal: Angewandte Chemie International Edition
+  abbrev: Angew. Chem. Int. Ed.
+  count: 1
+  impact_factor: 17.6
+- journal: npj Computational Materials
+  abbrev: npj Comput. Mater.
+  count: 1
+  impact_factor: 13.1
+- journal: Applied Physics Reviews
+  abbrev: Appl. Phys. Rev.
+  count: 1
+  impact_factor: 10.8
+- journal: RSC Advances
+  abbrev: RSC Adv.
+  count: 1
+  impact_factor: 6.1
+- journal: Journal of Chemical Theory and Computation
+  abbrev: J. Chem. Theory Comput.
+  count: 1
+  impact_factor: 5.8
+- journal: Applied Physics Letters
+  abbrev: Appl. Phys. Lett.
+  count: 1
+  impact_factor: 3.8
+- journal: Chemistry – A European Journal
+  abbrev: Chem. Eur. J.
+  count: 1
+  impact_factor: 3.6
+- journal: The Journal of Physical Chemistry C
+  abbrev: J. Phys. Chem. C
+  count: 1
+  impact_factor: 3.2
+- journal: 'Journal of Physics: Condensed Matter'
+  abbrev: 'J. Phys.: Condens. Matter'
+  count: 1
+  impact_factor: 2.9
+- journal: Nanotechnology
+  abbrev: Nanotechnology
+  count: 1
+  impact_factor: 2.9
+- journal: Physica E
+  abbrev: Physica E
+  count: 1
+  impact_factor: 2.5
+- journal: Solid State Communications
+  abbrev: Solid State Commun.
+  count: 1
+  impact_factor: 2.1
+- journal: physica status solidi (b)
+  abbrev: Phys. Status Solidi B
+  count: 1
+  impact_factor: 1.7
+- journal: Annalen der Physik
+  abbrev: Ann. Phys.
+  count: 1
+  impact_factor: null
+- journal: The Journal of Physical Chemistry A
+  abbrev: J. Phys. Chem. A
+  count: 1
+  impact_factor: null

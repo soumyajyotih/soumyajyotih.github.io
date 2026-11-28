@@ -3,7 +3,7 @@
   <div class="wrap hero-inner profile">
     <div class="hero-text">
       <p class="eyebrow">{{ site.Params.institute }} · {{ site.Params.university }}</p>
-      <h1>{{ site.Title }}</h1>
+      <h1>{{ with site.Params.honorific }}{{ . }} {{ end }}{{ site.Title }}</h1>
       <p class="role-line">{{ site.Params.subtitle }} · <a href="{{ site.Params.groupURL }}" target="_blank" rel="noopener">{{ site.Params.group }}</a></p>
       <div class="lead">{{ .Content }}</div>
       <p class="hero-actions">

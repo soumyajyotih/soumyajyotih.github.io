@@ -1,0 +1,25 @@
+# Journal Impact Factors for the "Summary (peer-reviewed journals only)" table on the Publications page.
+# Values are Clarivate Journal Citation Reports (licensed data, no free API), so they are kept here by hand.
+# tools/orcid.py adds any new journal from ORCID with `null`; fill in the value (shown as "—" until then).
+# Update once a year after the new JCR release (late June) and change `source` accordingly.
+source: "Journal Citation Reports 2026 (2025 Journal Impact Factor), Clarivate"
+journals:
+  Nature Communications: 18.1
+  Angewandte Chemie International Edition: 17.6
+  npj Computational Materials: 13.1
+  Applied Physics Reviews: 10.8
+  Nano Letters: 9.1
+  RSC Advances: 6.1
+  Journal of Chemical Theory and Computation: 5.8
+  Scientific Reports: 4.9
+  Physical Review B: 3.9
+  Applied Physics Letters: 3.8
+  Chemistry – A European Journal: 3.6
+  The Journal of Physical Chemistry C: 3.2
+  Nanotechnology: 2.9
+  "Journal of Physics: Condensed Matter": 2.9
+  Physica E: 2.5
+  Solid State Communications: 2.1
+  physica status solidi (b): 1.7
+  The Journal of Physical Chemistry A: null   # TODO: 2025 JIF not verified yet
+  Annalen der Physik: null                    # TODO: 2025 JIF not verified yet

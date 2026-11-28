@@ -1,0 +1,21 @@
+# Standard (ISO 4 style) journal abbreviations for the "Published in" chips on the Publications page.
+# tools/orcid.py adds new journals here with their full name; shorten them by hand if you like.
+Nature Communications: Nat. Commun.
+Angewandte Chemie International Edition: Angew. Chem. Int. Ed.
+npj Computational Materials: npj Comput. Mater.
+Applied Physics Reviews: Appl. Phys. Rev.
+Nano Letters: Nano Lett.
+RSC Advances: RSC Adv.
+Journal of Chemical Theory and Computation: J. Chem. Theory Comput.
+Scientific Reports: Sci. Rep.
+Physical Review B: Phys. Rev. B
+Applied Physics Letters: Appl. Phys. Lett.
+Chemistry – A European Journal: Chem. Eur. J.
+The Journal of Physical Chemistry C: J. Phys. Chem. C
+"Journal of Physics: Condensed Matter": "J. Phys.: Condens. Matter"
+Nanotechnology: Nanotechnology
+Physica E: Physica E
+Solid State Communications: Solid State Commun.
+physica status solidi (b): Phys. Status Solidi B
+Annalen der Physik: Ann. Phys.
+The Journal of Physical Chemistry A: J. Phys. Chem. A

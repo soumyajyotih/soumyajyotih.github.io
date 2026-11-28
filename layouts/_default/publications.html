@@ -7,6 +7,21 @@
 <div class="wrap page">
   <h1>{{ .Title }}</h1>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{ with hugo.Data.journal_summary }}
+  <section class="pub-glance" aria-label="Publication summary">
+    <dl class="stats">
+      <div><dt>Peer-reviewed articles</dt><dd>{{ .total }}</dd></div>
+      <div><dt>First-author</dt><dd>{{ .first_author }}</dd></div>
+      <div><dt>Journals</dt><dd>{{ .journals }}</dd></div>
+      <div><dt>Publishing since</dt><dd>{{ .since }}</dd></div>
+    </dl>
+    <p class="journals-line"><span class="chips-label">Published in</span>
+      {{ range .chips }}{{ if gt .count 1 }}<span class="jt" title="{{ .journal }}"><strong>{{ .abbrev }}</strong>&nbsp;<span class="jc">{{ .count }}</span></span>{{ end }}{{ end }}
+      <span class="jrest">and {{ len (where .chips "count" 1) }} more journals:
+      {{ $one := where .chips "count" 1 }}{{ range $i, $c := $one }}{{ if $i }}, {{ end }}<span title="{{ $c.journal }}">{{ $c.abbrev }}</span>{{ end }}</span>
+    </p>
+  </section>
+  {{ end }}
   <div class="pub-tools">
     <input type="search" id="pub-filter" placeholder="Filter {{ len $pubs }} articles by author, title, journal …" aria-label="Filter publications">
     <nav class="years" aria-label="Years">

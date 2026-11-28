@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <strong>{{ site.Title }}</strong><br>
+      <strong>{{ with site.Params.honorific }}{{ . }} {{ end }}{{ site.Title }}</strong><br>
       <a href="{{ site.Params.instituteURL }}" target="_blank" rel="noopener">{{ site.Params.institute }}</a><br>
       {{ site.Params.university }} · Leibnizstraße 15 · 24118 Kiel · Germany
     </div>
