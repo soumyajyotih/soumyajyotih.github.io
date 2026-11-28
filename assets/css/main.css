@@ -405,3 +405,11 @@ a.pill:hover { border-color: var(--link); }
 
 /* email shown as text (no mailto, against address harvesters) */
 .email-text { color: var(--link); }
+/* portrait: feathered edges in light mode so the cream backdrop melts into the banner; framed card in dark mode */
+:root { --portrait-mask: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 6%, #000 80%, transparent 100%); --portrait-radius: 0; --portrait-shadow: none; }
+:root[data-theme="dark"] { --portrait-mask: none; --portrait-radius: var(--radius); --portrait-shadow: 0 10px 30px var(--shadow); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --portrait-mask: none; --portrait-radius: var(--radius); --portrait-shadow: 0 10px 30px var(--shadow); } }
+.portrait img { border-radius: var(--portrait-radius); box-shadow: var(--portrait-shadow);
+  -webkit-mask-image: var(--portrait-mask); -webkit-mask-composite: source-in;
+  mask-image: var(--portrait-mask); mask-composite: intersect; }
+

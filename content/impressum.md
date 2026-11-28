@@ -6,7 +6,7 @@ description: "Legal notice."
 Dr. Soumyajyoti Haldar<br>
 Institut für Theoretische Physik und Astrophysik, Christian-Albrechts-Universität zu Kiel<br>
 Leibnizstraße 15, 24118 Kiel, Germany<br>
-Email: haldar@physik.uni-kiel.de
+Email: haldar&#64;physik.uni-kiel.de
 
 This is a private homepage. Links to external sites are provided for convenience; I am not responsible for their content.
 
