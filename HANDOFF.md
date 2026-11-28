@@ -46,7 +46,8 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 | `layouts/` | templates (`_default/baseof.html`, `index.html`, `_default/publications.html`, partials, link render hook) |
 | `assets/css/main.css` | all styling; colours are CSS variables |
 | `static/images/haldar.jpg` | portrait |
-| `static/favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | favicon (face crop on navy; round for tabs, square for iOS) |
+| `static/logo.svg` | header logo and favicon source: Néel skyrmion (8 radial arrows, red reversed core, faint ring) on navy with red bottom edge |
+| `static/favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | favicon rendered from `logo.svg` (square full-bleed version for iOS) |
 | `.github/workflows/hugo.yaml` | build and deploy workflow (Hugo 0.159.1) |
 
 ## Design notes
