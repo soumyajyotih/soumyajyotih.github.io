@@ -1,8 +1,5 @@
 # soumyajyoti.com
 
-Personal homepage of Dr. Soumyajyoti Haldar, built with [Hugo](https://gohugo.io) (≥ 0.158).
-Same minimal, dependency-free design as the Spintronics Theory Group site (`heinze-hugo`); no theme module.
-
 ## Edit
 
 | What | Where |

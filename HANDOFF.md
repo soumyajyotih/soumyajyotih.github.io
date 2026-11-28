@@ -1,109 +1,77 @@
-# Handoff — soumyajyoti.com
+# Handoff
 
-Status as of 28 Nov 2026. Read this first when picking up the work on either machine: the MacBook or **tp90** (office Ubuntu desktop). Update "Status" and "Open items" at the end of each session, then commit and push.
+Working notes for continuing development (e.g. with Claude Code) on any machine. Update "Status" and "Open items" at the end of each session, then commit and push.
 
-## What this is
+## Overview
 
-Personal homepage of Dr. Soumyajyoti Haldar (ITAP, Kiel University), rebuilt with Hugo on 27–28 Nov 2026. It replaces the old Google Site (and an even older Jekyll site). It uses the same minimal, dependency-free theme as the Heinze group site (`~/applications/heinze_web/heinze-hugo`), adapted into a personal profile layout.
+Personal homepage, built with Hugo. Live at <https://soumyajyoti.com>; `www.` and plain `http://` redirect there.
+Every push to `main` builds and deploys the site through GitHub Actions to GitHub Pages.
 
-- **Live:** <https://soumyajyoti.com> (primary). `www.soumyajyoti.com` and plain `http://` redirect there.
-- **Repo:** `git@github.com:soumyajyotih/soumyajyotih.github.io.git` (public; GitHub Pages on a free account needs a public repo).
-- **Old Jekyll site:** its history was overwritten or archived when this repo was reused. Nothing from it is used.
+## Setup on a new machine
 
-## Working on two machines
-
-Same path on both: `~/applications/soumyajyoti-hugo`.
-
-**Mac:** already set up (this is where the repo was created).
-
-**tp90 (once):**
 ```bash
-ssh -T git@github.com                      # check the GitHub SSH key works
-mkdir -p ~/applications
+ssh -T git@github.com            # check the GitHub SSH key
 git clone git@github.com:soumyajyotih/soumyajyotih.github.io.git ~/applications/soumyajyoti-hugo
-sudo snap install hugo                     # apt's hugo is usually too old; need >= 0.158
-sudo apt install python3-yaml              # only for tools/orcid.py
-cd ~/applications/soumyajyoti-hugo && hugo --minify --panicOnWarning -d /tmp/site-check
+cd ~/applications/soumyajyoti-hugo
+hugo version                     # need >= 0.158 (macOS: brew install hugo; Ubuntu: sudo snap install hugo)
+python3 -c "import yaml"         # PyYAML, only for tools/orcid.py (pip install pyyaml / apt install python3-yaml)
+hugo --minify --panicOnWarning -d /tmp/site-check
 ```
 
-**Every session, on either machine:** `git pull` first, then `git commit` and `git push` when done. A push to `main` *is* the deploy (see below), so only push what should go live.
-
-| | MacBook | tp90 (Ubuntu) |
-|---|---|---|
-| Hugo ≥ 0.158 | `brew install hugo` | `sudo snap install hugo` |
-| PyYAML (for `tools/orcid.py`) | `pip install pyyaml` (or mamba) | `sudo apt install python3-yaml` |
+Every session: `git pull` first; `git commit` + `git push` at the end. Pushing to `main` publishes, so only push what should go live.
 
 ## Daily commands
 
 ```bash
-cd ~/applications/soumyajyoti-hugo
-git pull
-hugo server                      # preview at http://localhost:1313/ (live reload)
-python3 tools/orcid.py           # refresh publications from ORCID (+ Crossref authors)
-hugo --minify --panicOnWarning -d /tmp/site-check   # must build with no warnings
-git add -A && git commit -m "…" && git push         # deploys in ~1 min
+hugo server                      # preview at http://localhost:1313/
+python3 tools/orcid.py           # refresh publications from ORCID (+ Crossref author lists)
+hugo --minify --panicOnWarning -d /tmp/site-check   # must build without warnings
+git add -A && git commit -m "…" && git push         # deploys in about a minute (see the Actions tab)
 ```
-
-## Deployment and hosting
-
-- **Build/deploy:** `.github/workflows/hugo.yaml` (GitHub Actions, Hugo 0.159.1 extended) builds on every push to `main` and publishes to GitHub Pages. Progress shows in the repo's **Actions** tab. The workflow passes `--baseURL` from the Pages settings, so the live URL comes from GitHub, not `hugo.toml`.
-- **GitHub Pages settings:** Source = GitHub Actions; Custom domain = `soumyajyoti.com`; **Enforce HTTPS = on** (certificate issued 28 Nov).
-- **DNS at Cloudflare** (dash.cloudflare.com → soumyajyoti.com → DNS → Records). All web records must be **DNS only (grey cloud)**. A proxied (orange) record breaks GitHub's certificate.
-
-  | Type | Name | Content |
-  |---|---|---|
-  | A ×4 | @ | 185.199.108.153 / .109 / .110 / .111 |
-  | CNAME | www | soumyajyotih.github.io |
-
-  Mail records (MX `route1-3.mx.cloudflare.net`, SPF, DKIM `cf2024-1._domainkey`, DMARC) belong to Cloudflare Email Routing. Leave them alone. There are no Cloudflare redirect rules.
-- Cloudflare "Security Insights" warnings (HSTS, old TLS, unproxied CNAME, Bot Fight, Turnstile, AI Labyrinth, security.txt) don't apply to a DNS-only GitHub Pages site and were archived.
 
 ## Project layout
 
 | Path | Purpose |
 |---|---|
-| `hugo.toml` | title, subtitle, links (email, Scholar, ORCID, GitHub), menu order, `highlightAuthor` |
-| `content/_index.md` | home intro text; front matter `interests:` and `news:` |
-| `content/research.md`, `cv.md`, `teaching.md`, `contact.md`, `impressum.md`, `publications.md` | pages |
-| `data/publications.yaml` | journal articles: **generated** by `tools/orcid.py`, don't hand-edit |
-| `data/other_pubs.yaml` | `preprints:` and `theses:` (hand-edited); `chapters:` regenerated by the script |
-| `tools/orcid.py` | ORCID works → Crossref author lists → YAML. Tables at the top fix titles (subscripts), skip duplicates (Angewandte German edition, Annalen cover picture), rename journals, fix "Halder" → "Haldar". `--from-json file` for offline runs |
-| `layouts/` | templates: `_default/baseof.html` (head, favicon links, theme script), `index.html` (profile hero), `_default/publications.html`, `partials/pub.html`, header/footer, link render hook |
-| `assets/css/main.css` | all styling, colours as CSS variables |
-| `static/images/haldar.jpg` | portrait (600×772, from `Proff_Profile.png`) |
-| `static/favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | favicon: face crop from the portrait, white backdrop replaced by navy `#17324f`; round for tabs, square (180 px) for iOS |
-| `.github/workflows/hugo.yaml` | deploy workflow |
+| `hugo.toml` | title, subtitle, profile links, menu order, `highlightAuthor` |
+| `content/_index.md` | home intro; front matter `interests:` and `news:` |
+| `content/*.md` | Research, CV, Teaching, Contact, Impressum, Publications intro |
+| `data/publications.yaml` | journal articles, **generated** by `tools/orcid.py`; don't hand-edit |
+| `data/other_pubs.yaml` | `preprints:` and `theses:` (hand-edited); `chapters:` is regenerated by the script |
+| `tools/orcid.py` | ORCID → Crossref → YAML; tables at the top fix titles, skip duplicates, rename journals; `--from-json` for offline use |
+| `layouts/` | templates (`_default/baseof.html`, `index.html`, `_default/publications.html`, partials, link render hook) |
+| `assets/css/main.css` | all styling; colours are CSS variables |
+| `static/images/haldar.jpg` | portrait |
+| `static/favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | favicon (face crop on navy; round for tabs, square for iOS) |
+| `.github/workflows/hugo.yaml` | build and deploy workflow (Hugo 0.159.1) |
 
 ## Design notes
 
-- **Palette:** warm light parchment (`--bg #fdfbf6`, hero gradient `#faf6ec → #f3ecdc`), navy bars (`#17324f`), CAU-style red accent (`#b5383d`). The user chose this over the original white/blue-grey (option B, 28 Nov).
-- **Dark mode:** follows the system setting. The sun/moon button in the header overrides it, saved in `localStorage` (`theme` = `light`/`dark`). An inline script at the top of `baseof.html` applies the choice before first paint, and the click handler sits at the bottom. **The dark palette is written twice** in `main.css` (`:root[data-theme="dark"]` and the `prefers-color-scheme: dark` block); keep both in sync. Dark primary button uses `--btn: #2f6197`, and the portrait is dimmed to 90% in dark mode.
-- **External links open in a new tab** (`target="_blank" rel="noopener"`): link render hook, `partials/pub.html`, footer, home hero. Internal links and `mailto:` don't. When adding a template with an external URL, add the same attributes.
-- Phone layout (≤ 640 px / ≤ 900 px): portrait goes above the text, menu collapses into "Menu".
+- Light theme: warm parchment background, navy bars, red accent.
+- Dark mode follows the system setting; the sun/moon button in the header overrides it (stored in `localStorage` as `theme`). An inline script at the top of `baseof.html` applies it before first paint. **The dark palette is defined twice in `main.css`** (`:root[data-theme="dark"]` and the `prefers-color-scheme: dark` block). Keep both in sync.
+- External links open in a new tab (`target="_blank" rel="noopener"`): link render hook, `partials/pub.html`, footer, home hero. Add the same attributes to any new template with external URLs.
+- Templates use `relURL` / `absURL`, never hard-coded root paths.
 
-## Content sources and rules
+## Content rules
 
-- **Publications:** the user's ORCID record <https://orcid.org/0000-0002-3161-4326> is the source of truth. Authors come from Crossref. The arXiv preprint (Nickel et al., arXiv:2608.30642, orbital moments / TOM paper) isn't on ORCID and lives in `other_pubs.yaml → preprints`; move it out once it's published and on ORCID.
-- **CV page:** from the user's academic CV (PDF, older version supplied 28 Nov) plus the old Google Site. Deliberately **left out:** date of birth, marital status, mobile number, referees' contact details, citation counts (go stale).
-- **Teaching:** user co-teaches *Theorie des Magnetismus* with Prof. Heinze (don't mention lecture notes; user asked to remove that).
-- **Never invent** dates, positions, papers or links. If something is unknown, leave `<!-- TODO -->` and ask.
-- Personal-site footer address uses postal code **24118** (Leibnizstraße 15). The CV PDF says 24098 (university PO code), but 24118 is the street address.
+- Publications come from ORCID (0000-0002-3161-4326) via `tools/orcid.py`. Preprints not yet on ORCID go in `data/other_pubs.yaml → preprints` and move out once published.
+- Never invent dates, positions, publications or links. If unknown, leave `<!-- TODO -->` and ask.
 
-## Status (28 Nov 2026)
+## Hosting notes
 
-Done and live: Hugo site, ORCID-based publications (51 articles, 2 chapters, 1 preprint, 3 theses), CV, research, teaching, contact, impressum, GitHub Pages + Cloudflare DNS, HTTPS enforced, warm palette, new portrait, photo favicon, dark mode, external links in new tab.
+- GitHub Pages: Source = GitHub Actions, custom domain `soumyajyoti.com`, Enforce HTTPS on. No CNAME file is needed.
+- DNS: four A records on `@` (185.199.108–111.153) and `www` CNAME `soumyajyotih.github.io`. These must stay **DNS-only, not proxied**, or the HTTPS certificate can't renew.
+
+## Status
+
+Live with: publications from ORCID, CV, research, teaching, contact, impressum, portrait, photo favicon, light/dark mode, HTTPS.
 
 ## Open items
 
-1. **Push pending local changes, if any:** check `git status` (28 Nov: `HANDOFF.md`, `CLAUDE.md`, `README.md`, and `baseURL` in `hugo.toml` changed from `www.` to the apex).
-2. **Review wording** that came from last year's CV and may be stale: the "News" items in `content/_index.md`, and "Developing a computational physics course … (since 2021)" in `content/cv.md`.
-3. **DMARC:** Cloudflare DNS has two `_dmarc` TXT records (`p=reject` and `p=none`); only one is allowed. Keep `p=reject` if no mail is sent *from* @soumyajyoti.com, else `p=none`.
-4. **Unpublish the old Google Site** (sites.google.com → site → ▾ next to Publish → Unpublish; Settings → Custom domains → remove).
-5. Optional: `security.txt`, a custom 404 page, Open Graph image tuned for link previews (currently the portrait).
+1. Review the "News" items in `content/_index.md` and the computational-physics-course line in `content/cv.md`, which may be out of date.
+2. Optional: custom 404 page; `security.txt`.
 
 ## Gotchas
 
-- **Claude in the cloud sandbox** (claude.ai) can't reach ORCID, Crossref or uni-kiel.de from its shell, and can't write into `.github/`. It got the ORCID data through the browser pane. **Claude Code on the Mac or tp90** has normal network access: just run `python3 tools/orcid.py`.
-- Don't proxy the Cloudflare records (orange cloud). GitHub can't renew the certificate, and the site breaks over HTTPS.
-- A CNAME file in the repo isn't needed (custom domain is set in Pages settings; the Actions workflow ignores CNAME files).
-- Browsers cache favicons hard: test icon changes in a private window.
+- Claude in a cloud sandbox may not reach ORCID or Crossref, or write into `.github/`. Claude Code running locally can, so just run `python3 tools/orcid.py`.
+- Browsers cache favicons aggressively. Check icon changes in a private window.

@@ -1,6 +1,6 @@
 # soumyajyoti.com (Hugo)
 
-Personal homepage (live at https://soumyajyoti.com). **Read HANDOFF.md first**: status, open items, the two-machine setup (Mac and tp90), hosting/DNS and design notes. README.md explains editing, building and deploying (GitHub Pages via Actions).
+Personal homepage (live at https://soumyajyoti.com). **Read HANDOFF.md first**: status, open items, setup, hosting and design notes. README.md explains editing, building and deploying (GitHub Pages via Actions).
 
 Every session: `git pull` first; at the end update "Status" and "Open items" in HANDOFF.md, commit, push (a push to `main` deploys the site).
 
