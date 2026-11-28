@@ -45,7 +45,7 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 | `tools/orcid.py` | ORCID → Crossref → YAML; tables at the top fix titles, skip duplicates, rename journals; `--from-json` for offline use |
 | `layouts/` | templates (`_default/baseof.html`, `index.html`, `_default/publications.html`, partials, link render hook) |
 | `assets/css/main.css` | all styling; colours are CSS variables |
-| `static/images/haldar.jpg` | portrait |
+| `static/images/haldar.jpg` | portrait, 600×772, light cream backdrop (#f5edda); edges fade into the banner in light mode, framed card in dark mode (`--portrait-mask` in main.css) |
 | `static/images/research/*.webp` | Research page figures, cropped from the papers (credits/DOIs in `content/research.md` front matter, `themes:`) |
 | `static/images/hero-spins.svg`, `hero-spins-dark.svg` | faint skyrmion-lattice texture behind the home banner (generated vector art) |
 | `static/images/og.jpg` | link-preview image (1200×630) for LinkedIn/Slack/WhatsApp; regenerate with `python3 tools/og/build.py` after a name/title change |
@@ -76,7 +76,7 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 
 ## Status
 
-Live with: Research cards with figures, self-hosted fonts, banner spin texture, DOI/first-author pills and sticky year column on Publications, contact card beside map, footer icons, 404 page, link-preview image; publications from ORCID (with journal summary by impact factor), contact map (OpenStreetMap embed, no cookies), CV, research, teaching, contact, impressum, portrait, 3D skyrmion favicon (POV-Ray), light/dark mode, HTTPS.
+Live with: soft-edged cream portrait, no mailto links anywhere (email shown as text; footer links to Contact), Research cards with figures, self-hosted fonts, banner spin texture, DOI/first-author pills and sticky year column on Publications, contact card beside map, footer icons, 404 page, link-preview image; publications from ORCID (with journal summary by impact factor), contact map (OpenStreetMap embed, no cookies), CV, research, teaching, contact, impressum, portrait, 3D skyrmion favicon (POV-Ray), light/dark mode, HTTPS.
 
 ## Open items
 
