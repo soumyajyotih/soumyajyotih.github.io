@@ -34,6 +34,10 @@ themes:
     doi: "https://doi.org/10.1103/PhysRevB.111.134447"
     text: "Single atoms and molecules on magnetic surfaces are ideal test systems for theory and experiment alike. I simulate STM and spin-polarized STM images, tunnelling anisotropic magnetoresistance and magnetic exchange force microscopy for adatoms on antiferromagnetic and noncollinear surfaces, and study the noncollinear spin density of adatoms."
   - title: "Earlier work: defects in 2D materials"
+    image: "/images/research/defects.webp"
+    alt: "Geometries and spin densities of Fe clusters (one to six atoms) trapped at vacancies in graphene, top and side views"
+    credit: "S. Haldar, B. S. Pujari, S. Bhandary et al., Phys. Rev. B 89, 205411 (2014)"
+    doi: "https://doi.org/10.1103/PhysRevB.89.205411"
     text: "During my PhD at Uppsala University I worked on defects, impurities and adsorbed transition-metal clusters and molecules in graphene, graphane, silicene, h-BN and transition-metal dichalcogenides — their stability, electronic, magnetic, optical and transport properties."
 ---
 My research uses first-principles electronic-structure methods — mainly the FLAPW code [FLEUR](https://www.flapw.de) and [VASP](https://www.vasp.at) — together with atomistic spin models and spin simulations to understand magnetism on the nanoscale. Much of the work is done together with experimental groups using spin-polarized scanning tunnelling microscopy.
