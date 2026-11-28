@@ -2,7 +2,7 @@
 # Build:   hugo --minify          (output in public/)
 # Preview: hugo server            (http://localhost:1313/)
 
-baseURL = "https://www.soumyajyoti.com/"
+baseURL = "https://soumyajyoti.com/"
 locale = "en"
 title = "Soumyajyoti Haldar"
 enableRobotsTXT = true

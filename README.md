@@ -33,21 +33,7 @@ Move a preprint out of `data/other_pubs.yaml` once it appears on ORCID.
 
 ## Deploy (GitHub Pages)
 
-Pushing to `main` builds and publishes the site via `.github/workflows/hugo.yaml`.
-
-One-time setup:
-0. Put the workflow in place and start the repo:
-
-       mkdir -p .github/workflows && mv deploy/github-pages-hugo.yaml .github/workflows/hugo.yaml && rmdir deploy
-       git init -b main && git add -A && git commit -m "Initial site"
-
-1. Create the repo on GitHub and push (`git remote add origin git@github.com:soumyajyotih/<repo>.git && git push -u origin main`).
-2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Same page, **Custom domain:** `www.soumyajyoti.com`, then tick **Enforce HTTPS** once the certificate is issued.
-4. At the domain registrar (DNS):
-   - `www`  CNAME  `soumyajyotih.github.io`
-   - apex `@` A records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-     (optional AAAA: `2606:50c0:8000::153` … `8003::153`)
-   - remove the old Google Sites records (`ghs.googlehosted.com` CNAME / Google A records).
-5. Optional: verify the domain under GitHub **Settings (account) → Pages** to prevent takeover.
-6. In Google Sites, unpublish the old site once the new one is live.
+Pushing to `main` builds and publishes the site via `.github/workflows/hugo.yaml`; watch it in the repo's **Actions** tab.
+Live setup (done 28 Nov 2026): repo `soumyajyotih/soumyajyotih.github.io`, Pages source **GitHub Actions**, custom domain **soumyajyoti.com**, **Enforce HTTPS** on.
+DNS is at Cloudflare, all **DNS only** (grey cloud): four A records on `@` (185.199.108–111.153) and `www` CNAME `soumyajyotih.github.io`.
+Details and gotchas: HANDOFF.md.
