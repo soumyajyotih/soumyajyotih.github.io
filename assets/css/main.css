@@ -317,6 +317,6 @@ table.former { border-collapse: collapse; width: 100%; font-size: .92rem; }
 .journals-line .jc { display: inline-block; min-width: 1.6em; text-align: center; font-size: .82rem; font-weight: 600; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45em; line-height: 1.5; }
 .journals-line .jrest { display: block; color: var(--muted); font-size: .88rem; line-height: 1.6; }
 
-/* header logo: Néel skyrmion (static/logo.svg) */
+/* header logo: Néel skyrmion (static/logo.png, from tools/favicon/build.sh) */
 .brand-logo { width: 44px; height: 44px; flex: none; display: block; }
 @media (max-width: 640px) { .brand-logo { width: 38px; height: 38px; } }
