@@ -5,7 +5,7 @@ description: "CV of Soumyajyoti Haldar: positions, education, teaching, talks, g
 ### Positions
 
 <ul class="timeline">
-<li><span class="when">since 12/2021</span><span class="what"><strong>Senior Research Scientist / Lecturer</strong>, Institute of Theoretical Physics and Astrophysics, Kiel University, Germany — permanent position, 50% research and 50% teaching, in the Spintronics Theory Group of Prof. S. Heinze</span></li>
+<li><span class="when">since 12/2021</span><span class="what"><strong>Senior Research Scientist / Lecturer</strong>, Institute of Theoretical Physics and Astrophysics, Kiel University, Germany — permanent position in the Spintronics Theory Group of Prof. S. Heinze</span></li>
 <li><span class="when">04/2017 – 11/2021</span><span class="what"><strong>Postdoctoral Researcher</strong>, Institute of Theoretical Physics and Astrophysics, Kiel University, Germany — group of Prof. S. Heinze</span></li>
 <li><span class="when">12/2016 – 03/2017</span><span class="what"><strong>Postdoctoral Researcher</strong>, Department of Physics and Astronomy, Uppsala University, Sweden — group of Prof. B. Sanyal</span></li>
 <li><span class="when">07/2009 – 01/2012</span><span class="what"><strong>Junior Research Fellow</strong>, Centre for Modeling and Simulation and Department of Physics, University of Pune, India — group of Prof. D. G. Kanhere; Indo-Swiss Joint Research Programme (DST India / SER Switzerland)</span></li>
@@ -14,10 +14,10 @@ description: "CV of Soumyajyoti Haldar: positions, education, teaching, talks, g
 ### Education
 
 <ul class="timeline">
-<li><span class="when">04/2012 – 11/2016</span><span class="what"><strong>PhD and Licentiate of Philosophy in Physics</strong>, Department of Physics and Astronomy, Uppsala University, Sweden. Thesis: <em>Influence of defects and impurities on the properties of 2D materials</em>; Licentiate thesis: <em>Fe adatoms on 2D surfaces: Influence of defects and interfaces</em>. Advisers: Prof. B. Sanyal and Prof. O. Eriksson. Alongside the PhD (80%), system administrator of the Materials Theory division (20%).</span></li>
+<li><span class="when">04/2012 – 11/2016</span><span class="what"><strong>PhD and Licentiate of Philosophy in Physics</strong>, Department of Physics and Astronomy, Uppsala University, Sweden. Thesis: <em>Influence of defects and impurities on the properties of 2D materials</em>; Licentiate thesis: <em>Fe adatoms on 2D surfaces: Influence of defects and interfaces</em>. Advisers: Prof. B. Sanyal and Prof. O. Eriksson.</span></li>
 <li><span class="when">07/2007 – 06/2009</span><span class="what"><strong>M.Sc. in Physics</strong>, Department of Physics, University of Pune, India — specialization in condensed matter physics; highest grade, top 5 of the class. Thesis: <em>Simulation studies of defects in semiconductor clusters</em> (adviser: Prof. A. Kshirsagar)</span></li>
 <li><span class="when">08/2004 – 07/2007</span><span class="what"><strong>B.Sc. (Honours) in Physics</strong>, St. Xavier's College, University of Calcutta, Kolkata, India — First Class Honours</span></li>
-<li><span class="when">summer</span><span class="what"><strong>Summer internship</strong>, Tata Institute of Fundamental Research, Mumbai (Dr. M. Deshmukh) — electron-beam lithography and electrical transport in NbSe₂ flakes</span></li>
+<li><span class="when"></span><span class="what"><strong>Summer internship</strong>, Tata Institute of Fundamental Research, Mumbai (Dr. M. Deshmukh) — electron-beam lithography and electrical transport in NbSe₂ flakes</span></li>
 </ul>
 
 ### Teaching and supervision

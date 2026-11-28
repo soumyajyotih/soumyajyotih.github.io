@@ -46,6 +46,12 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 | `layouts/` | templates (`_default/baseof.html`, `index.html`, `_default/publications.html`, partials, link render hook) |
 | `assets/css/main.css` | all styling; colours are CSS variables |
 | `static/images/haldar.jpg` | portrait |
+| `static/images/research/*.webp` | Research page figures, cropped from the papers (credits/DOIs in `content/research.md` front matter, `themes:`) |
+| `static/images/hero-spins.svg`, `hero-spins-dark.svg` | faint skyrmion-lattice texture behind the home banner (generated vector art) |
+| `static/images/og.jpg` | link-preview image (1200×630) for LinkedIn/Slack/WhatsApp; regenerate with `python3 tools/og/build.py` after a name/title change |
+| `static/fonts/` | self-hosted Source Serif 4 (headings) and Inter (text), SIL OFL licences included; no Google Fonts requests |
+| `layouts/partials/icon.html` | small line icons (email, scholar, orcid, code, phone, pin, group, scale) |
+| `layouts/_default/research.html`, `contact.html`, `layouts/404.html` | Research cards, contact card + map, styled 404 page |
 | `static/logo.png` (header), `favicon.ico`, `favicon-32.png`, `favicon-192.png`, `favicon-768.png`, `apple-touch-icon.png` | 3D header logo and favicon: POV-Ray render of a Néel skyrmion (`tools/favicon/skyrmion.pov`; arrows coloured by m_z: red down core, white in-plane wall, blue up) on the navy tile. Regenerate all with `tools/favicon/build.sh` (needs `povray`, ImageMagick). No SVG favicon link, so browsers use the PNGs |
 | `.github/workflows/hugo.yaml` | build and deploy workflow (Hugo 0.159.1) |
 
@@ -58,6 +64,8 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 
 ## Content rules
 
+- Research page: each theme in `content/research.md` has `title`, `text`, and optionally `image`, `alt`, `credit`, `doi` (`photo: true` fills the frame for STM-type images). Figures from Nature Communications papers are CC BY 4.0; APS figures are used under APS's author-reuse policy.
+
 - Publications come from ORCID (0000-0002-3161-4326) via `tools/orcid.py`. Preprints not yet on ORCID go in `data/other_pubs.yaml → preprints` and move out once published.
 - Never invent dates, positions, publications or links. If unknown, leave `<!-- TODO -->` and ask.
 
@@ -68,7 +76,7 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 
 ## Status
 
-Live with: publications from ORCID (with journal summary by impact factor), contact map (OpenStreetMap embed, no cookies), CV, research, teaching, contact, impressum, portrait, 3D skyrmion favicon (POV-Ray), light/dark mode, HTTPS.
+Live with: Research cards with figures, self-hosted fonts, banner spin texture, DOI/first-author pills and sticky year column on Publications, contact card beside map, footer icons, 404 page, link-preview image; publications from ORCID (with journal summary by impact factor), contact map (OpenStreetMap embed, no cookies), CV, research, teaching, contact, impressum, portrait, 3D skyrmion favicon (POV-Ray), light/dark mode, HTTPS.
 
 ## Open items
 

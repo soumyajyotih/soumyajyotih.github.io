@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="wrap page">
+  <h1>{{ .Title }}</h1>
+  <div class="prose research-intro">{{ .Content }}</div>
+  <div class="themes">
+    {{ range $i, $t := .Params.themes }}
+    <section class="theme{{ if not .image }} theme-text{{ end }}{{ if modBool $i 2 }}{{ else }} theme-flip{{ end }}">
+      {{ with .image }}
+      <figure class="theme-fig">
+        <div class="theme-img{{ if $t.photo }} theme-img--photo{{ end }}"><img src="{{ partial "url.html" . }}" alt="{{ $t.alt }}" loading="lazy"></div>
+        {{ with $t.credit }}<figcaption>{{ with $t.doi }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ . }}{{ with $t.doi }}</a>{{ end }}</figcaption>{{ end }}
+      </figure>
+      {{ end }}
+      <div class="theme-body">
+        <h2>{{ .title }}</h2>
+        <p>{{ .text | markdownify }}</p>
+      </div>
+    </section>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

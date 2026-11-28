@@ -2,8 +2,6 @@
 title: "Teaching"
 description: "Teaching of Soumyajyoti Haldar at Kiel University."
 ---
-Teaching is half of my position at Kiel University.
-
 ### Courses
 
 - **Theorie des Magnetismus** (Theory of Magnetism, Master's course) — co-taught with Prof. S. Heinze.

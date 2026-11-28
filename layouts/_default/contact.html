@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="wrap page">
+  <h1>{{ .Title }}</h1>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-row">{{ partial "icon.html" "pin" }}<div class="prose">{{ .Content }}</div></div>
+      <div class="contact-row">{{ partial "icon.html" "email" }}<span class="email-text">{{ replace site.Params.email "@" " AT " }}</span></div>
+      <div class="contact-row">{{ partial "icon.html" "phone" }}<a href="tel:+494318804096">+49 431 880-4096</a></div>
+      <hr>
+      <ul class="contact-links">
+        <li><a href="{{ site.Params.orcid }}" target="_blank" rel="noopener">{{ partial "icon.html" "orcid" }}ORCID</a></li>
+        <li><a href="{{ site.Params.scholar }}" target="_blank" rel="noopener">{{ partial "icon.html" "scholar" }}Google Scholar</a></li>
+        <li><a href="{{ site.Params.github }}" target="_blank" rel="noopener">{{ partial "icon.html" "code" }}GitHub</a></li>
+        <li><a href="{{ site.Params.groupURL }}" target="_blank" rel="noopener">{{ partial "icon.html" "group" }}Spintronics Theory Group</a></li>
+      </ul>
+    </div>
+    <figure class="map">
+      <iframe title="Map: Leibnizstraße 15, Kiel" loading="lazy" referrerpolicy="no-referrer"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=10.1044%2C54.3436%2C10.1204%2C54.3511&amp;layer=mapnik&amp;marker=54.34737%2C10.11244"></iframe>
+      <figcaption><a href="https://www.openstreetmap.org/?mlat=54.34737&amp;mlon=10.11244#map=17/54.34737/10.11244" target="_blank" rel="noopener">Larger map</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</figcaption>
+    </figure>
+  </div>
+</div>
+{{ end }}

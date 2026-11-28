@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="wrap page notfound">
+  <img class="nf-logo" src="{{ "logo.png" | relURL }}" alt="" width="96" height="96">
+  <p class="nf-code">404</p>
+  <h1>This page has relaxed into a different state</h1>
+  <p class="nf-text">The page you were looking for doesn't exist (any more). It may have moved when the site was rebuilt.</p>
+  <p class="hero-actions">
+    <a class="btn" href="{{ "" | relURL }}">Home</a>
+    <a class="btn btn-ghost" href="{{ "research/" | relURL }}">Research</a>
+    <a class="btn btn-ghost" href="{{ "publications/" | relURL }}">Publications</a>
+    <a class="btn btn-ghost" href="{{ "contact/" | relURL }}">Contact</a>
+  </p>
+</div>
+{{ end }}

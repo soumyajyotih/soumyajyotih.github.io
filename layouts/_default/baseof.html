@@ -8,11 +8,20 @@
   <meta name="author" content="{{ site.Title }}">
   <meta property="og:title" content="{{ if .IsHome }}{{ with site.Params.honorific }}{{ . }} {{ end }}{{ site.Title }}{{ else }}{{ .Title }} · {{ with site.Params.honorific }}{{ . }} {{ end }}{{ site.Title }}{{ end }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
-  <meta property="og:image" content="{{ "images/haldar.jpg" | absURL }}">
+  <meta property="og:type" content="{{ if .IsHome }}profile{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ with site.Params.honorific }}{{ . }} {{ end }}{{ site.Title }}">
+  <meta property="og:image" content="{{ "images/og.jpg" | absURL }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ with site.Params.honorific }}{{ . }} {{ end }}{{ site.Title }}, {{ site.Params.subtitle }}, {{ site.Params.university }}">
+  <meta name="twitter:card" content="summary_large_image">
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <meta name="theme-color" content="#fdfbf6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1a1916" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="preload" href="{{ "fonts/inter-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/source-serif-4-latin-opsz-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">

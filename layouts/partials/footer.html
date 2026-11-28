@@ -6,11 +6,11 @@
       {{ site.Params.university }} · Leibnizstraße 15 · 24118 Kiel · Germany
     </div>
     <div class="footer-links">
-      <a href="mailto:{{ site.Params.email }}">Email</a>
-      <a href="{{ site.Params.scholar }}" target="_blank" rel="noopener">Google Scholar</a>
-      <a href="{{ site.Params.orcid }}" target="_blank" rel="noopener">ORCID</a>
-      <a href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub</a>
-      <a href="{{ "impressum/" | relURL }}">Impressum</a>
+      <a href="mailto:{{ site.Params.email }}">{{ partial "icon.html" "email" }}<span>Email</span></a>
+      <a href="{{ site.Params.scholar }}" target="_blank" rel="noopener">{{ partial "icon.html" "scholar" }}<span>Google Scholar</span></a>
+      <a href="{{ site.Params.orcid }}" target="_blank" rel="noopener">{{ partial "icon.html" "orcid" }}<span>ORCID</span></a>
+      <a href="{{ site.Params.github }}" target="_blank" rel="noopener">{{ partial "icon.html" "code" }}<span>GitHub</span></a>
+      <a href="{{ "impressum/" | relURL }}">{{ partial "icon.html" "scale" }}<span>Impressum</span></a>
     </div>
   </div>
 </footer>

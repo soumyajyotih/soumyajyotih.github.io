@@ -1,6 +1,15 @@
 {{- $hl := site.Params.highlightAuthor -}}
+{{- $first := and $hl (hasPrefix .authors $hl) -}}
 <li class="pub" data-search="{{ lower (printf "%s %s %s %d" .authors (.title | plainify) (.venue | plainify) .year) }}">
   <div class="pub-authors">{{ if $hl }}{{ replace .authors $hl (printf "<strong>%s</strong>" $hl) | safeHTML }}{{ else }}{{ .authors }}{{ end }}</div>
   <div class="pub-title">{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .title | safeHTML }}{{ with .url }}</a>{{ end }}</div>
   <div class="pub-venue">{{ .venue | safeHTML }}</div>
+  {{- if or .url $first }}
+  <div class="pub-links">
+    {{- with .url }}{{ $label := "DOI" }}{{ if in . "arxiv.org" }}{{ $label = "arXiv" }}{{ end }}
+    <a class="pill" href="{{ . }}" target="_blank" rel="noopener">{{ $label }}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    {{- end }}
+    {{- if $first }}<span class="pill pill-first">First author</span>{{ end }}
+  </div>
+  {{- end }}
 </li>
