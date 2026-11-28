@@ -16,9 +16,9 @@
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
-  <link rel="icon" href="{{ "logo.svg" | relURL }}" type="image/svg+xml">
   <link rel="icon" href="{{ "favicon-32.png" | relURL }}" type="image/png" sizes="32x32">
   <link rel="icon" href="{{ "favicon-192.png" | relURL }}" type="image/png" sizes="192x192">
+  <link rel="icon" href="{{ "favicon-768.png" | relURL }}" type="image/png" sizes="768x768">
   <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
   {{ if .IsHome }}
   <script type="application/ld+json">

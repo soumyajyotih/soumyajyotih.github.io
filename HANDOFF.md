@@ -46,8 +46,8 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 | `layouts/` | templates (`_default/baseof.html`, `index.html`, `_default/publications.html`, partials, link render hook) |
 | `assets/css/main.css` | all styling; colours are CSS variables |
 | `static/images/haldar.jpg` | portrait |
-| `static/logo.svg` | header logo and favicon source: Néel skyrmion (8 radial arrows, red reversed core, faint ring) on navy with red bottom edge |
-| `static/favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | favicon rendered from `logo.svg` (square full-bleed version for iOS) |
+| `static/logo.svg` | header logo (flat): Néel skyrmion (8 radial arrows, red reversed core, faint ring) on navy with red bottom edge |
+| `static/favicon.ico`, `favicon-32.png`, `favicon-192.png`, `favicon-768.png`, `apple-touch-icon.png` | 3D favicon: POV-Ray render of a Néel skyrmion (`tools/favicon/skyrmion.pov`; arrows coloured by m_z: red down core, white in-plane wall, blue up) on the navy tile. Regenerate all with `tools/favicon/build.sh` (needs `povray`, ImageMagick). No SVG favicon link, so browsers use the PNGs |
 | `.github/workflows/hugo.yaml` | build and deploy workflow (Hugo 0.159.1) |
 
 ## Design notes
@@ -69,7 +69,7 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 
 ## Status
 
-Live with: publications from ORCID (with journal summary by impact factor), contact map (OpenStreetMap embed, no cookies), CV, research, teaching, contact, impressum, portrait, photo favicon, light/dark mode, HTTPS.
+Live with: publications from ORCID (with journal summary by impact factor), contact map (OpenStreetMap embed, no cookies), CV, research, teaching, contact, impressum, portrait, 3D skyrmion favicon (POV-Ray), light/dark mode, HTTPS.
 
 ## Open items
 
