@@ -7,7 +7,7 @@
     <section class="theme{{ if not .image }} theme-text{{ end }}{{ if modBool $i 2 }}{{ else }} theme-flip{{ end }}">
       {{ with .image }}
       <figure class="theme-fig">
-        <div class="theme-img{{ if $t.photo }} theme-img--photo{{ end }}"><img src="{{ partial "url.html" . }}" alt="{{ $t.alt }}" loading="lazy"></div>
+        <div class="theme-img{{ if $t.photo }} theme-img--photo{{ end }}">{{ $cfg := dict }}{{ if hasPrefix . "/" }}{{ with imageConfig (path.Join "static" .) }}{{ $cfg = dict "w" .Width "h" .Height }}{{ end }}{{ end }}<img src="{{ partial "url.html" . }}" alt="{{ $t.alt }}"{{ with $cfg.w }} width="{{ . }}" height="{{ $cfg.h }}"{{ end }} loading="lazy" decoding="async"></div>
         {{ with $t.credit }}<figcaption>{{ with $t.doi }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ . }}{{ with $t.doi }}</a>{{ end }}</figcaption>{{ end }}
       </figure>
       {{ end }}

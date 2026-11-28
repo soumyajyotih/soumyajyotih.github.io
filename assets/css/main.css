@@ -230,7 +230,7 @@ table.former { border-collapse: collapse; width: 100%; font-size: .92rem; }
 .timeline { list-style: none; padding: 0; margin: 0 0 1.5em; }
 .timeline li { display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .timeline .when { color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; }
-.timeline .what strong { color: var(--navy); }
+.timeline .what strong { color: var(--heading); }
 .prose .timeline li > p { margin: 0; }
 @media (max-width: 900px) {
   .profile { grid-template-columns: 1fr; }
@@ -412,4 +412,5 @@ a.pill:hover { border-color: var(--link); }
 .portrait img { border-radius: var(--portrait-radius); box-shadow: var(--portrait-shadow);
   -webkit-mask-image: var(--portrait-mask); -webkit-mask-composite: source-in;
   mask-image: var(--portrait-mask); mask-composite: intersect; }
-
+/* section headings in CV/Teaching are h2 (accessible order), styled as before */
+.prose h2 { font-size: 1.12rem; margin: 1.6em 0 .5em; clear: both; }

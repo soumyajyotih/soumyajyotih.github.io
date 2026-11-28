@@ -2,7 +2,7 @@
 title: "Curriculum Vitae"
 description: "CV of Soumyajyoti Haldar: positions, education, teaching, talks, grants and service."
 ---
-### Positions
+## Positions
 
 <ul class="timeline">
 <li><span class="when">since 12/2021</span><span class="what"><strong>Senior Research Scientist / Lecturer</strong>, Institute of Theoretical Physics and Astrophysics, Kiel University, Germany — permanent position in the Spintronics Theory Group of Prof. S. Heinze</span></li>
@@ -11,7 +11,7 @@ description: "CV of Soumyajyoti Haldar: positions, education, teaching, talks, g
 <li><span class="when">07/2009 – 01/2012</span><span class="what"><strong>Junior Research Fellow</strong>, Centre for Modeling and Simulation and Department of Physics, University of Pune, India — group of Prof. D. G. Kanhere; Indo-Swiss Joint Research Programme (DST India / SER Switzerland)</span></li>
 </ul>
 
-### Education
+## Education
 
 <ul class="timeline">
 <li><span class="when">04/2012 – 11/2016</span><span class="what"><strong>PhD and Licentiate of Philosophy in Physics</strong>, Department of Physics and Astronomy, Uppsala University, Sweden. Thesis: <em>Influence of defects and impurities on the properties of 2D materials</em>; Licentiate thesis: <em>Fe adatoms on 2D surfaces: Influence of defects and interfaces</em>. Advisers: Prof. B. Sanyal and Prof. O. Eriksson.</span></li>
@@ -20,7 +20,7 @@ description: "CV of Soumyajyoti Haldar: positions, education, teaching, talks, g
 <li><span class="when"></span><span class="what"><strong>Summer internship</strong>, Tata Institute of Fundamental Research, Mumbai (Dr. M. Deshmukh) — electron-beam lithography and electrical transport in NbSe₂ flakes</span></li>
 </ul>
 
-### Teaching and supervision
+## Teaching and supervision
 
 - Co-teaching the Master's course *Theorie des Magnetismus* (with Prof. S. Heinze), Kiel University
 - Developing a computational physics course for the Department of Physics, Kiel University (since 2021)
@@ -29,7 +29,7 @@ description: "CV of Soumyajyoti Haldar: positions, education, teaching, talks, g
 - Visiting lecturer, computational physics for undergraduates, Central University of Rajasthan, India (2012)
 - Co-supervision of Master's (2018, 2019) and PhD students; second examiner for Bachelor's theses
 
-### Talks
+## Talks
 
 **Invited:** Department of Physics, Indian Institute of Technology Guwahati, India (2019)
 
@@ -57,7 +57,7 @@ KAW meeting, Chalmers, Gothenburg (2012) ·
 CECAM conference "Graphene: from band structure to many-body physics", Bremen (2012) ·
 GraphITA, Gran Sasso National Laboratories, L'Aquila (2011)
 
-### Grants and awards
+## Grants and awards
 
 <ul class="timeline">
 <li><span class="when">2021</span><span class="what">KiNSIS (Kiel Nano, Surface and Interface Science) micro-proposal grant</span></li>
@@ -66,7 +66,7 @@ GraphITA, Gran Sasso National Laboratories, L'Aquila (2011)
 <li><span class="when">2009</span><span class="what">National Eligibility Test (CSIR–UGC) for Junior Research Fellowship and Lectureship, India</span></li>
 </ul>
 
-### Service
+## Service
 
 - Referee for Journal of Physical Chemistry, Physica B, physica status solidi (RRL), Journal of Theoretical and Applied Physics, Applied Sciences, Annalen der Physik and Journal of Magnetism and Magnetic Materials
 - Member of SFB 677 "Function by Switching", Kiel University (2017–2019)
@@ -74,7 +74,7 @@ GraphITA, Gran Sasso National Laboratories, L'Aquila (2011)
 - PhD student representative on the Equal Opportunities board, Department of Physics, Uppsala University (2014–2016); information officer and election committee member, TNDR doctoral students' council, Uppsala University (2014–2015)
 - Computing-time proposals for national HPC centres
 
-### Skills
+## Skills
 
 - **Electronic structure:** VASP, FLEUR, Quantum ESPRESSO, SIESTA/TranSIESTA, Yambo, DFTB+, GPAW; atomistic spin dynamics
 - **Programming:** Fortran, Python (NumPy, SciPy, matplotlib, ASE), shell, Mathematica, LaTeX; code porting and optimization on HPC systems — see [GitHub](https://github.com/soumyajyotih)
