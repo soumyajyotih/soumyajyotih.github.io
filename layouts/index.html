@@ -4,12 +4,12 @@
     <div class="hero-text">
       <p class="eyebrow">{{ site.Params.institute }} · {{ site.Params.university }}</p>
       <h1>{{ site.Title }}</h1>
-      <p class="role-line">{{ site.Params.subtitle }} · <a href="{{ site.Params.groupURL }}">{{ site.Params.group }}</a></p>
+      <p class="role-line">{{ site.Params.subtitle }} · <a href="{{ site.Params.groupURL }}" target="_blank" rel="noopener">{{ site.Params.group }}</a></p>
       <div class="lead">{{ .Content }}</div>
       <p class="hero-actions">
         <a class="btn" href="{{ "research/" | relURL }}">Research</a>
         <a class="btn btn-ghost" href="{{ "publications/" | relURL }}">Publications</a>
-        <a class="btn btn-ghost" href="{{ site.Params.scholar }}" rel="noopener">Google Scholar</a>
+        <a class="btn btn-ghost" href="{{ site.Params.scholar }}" target="_blank" rel="noopener">Google Scholar</a>
       </p>
     </div>
     <figure class="portrait">

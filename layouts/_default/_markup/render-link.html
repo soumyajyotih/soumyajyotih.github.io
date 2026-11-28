@@ -1,5 +1,5 @@
 {{- $u := .Destination -}}
 {{- if hasPrefix $u "/" -}}{{- $u = relURL (strings.TrimPrefix "/" $u) -}}{{- end -}}
 {{- $ext := or (hasPrefix .Destination "http://") (hasPrefix .Destination "https://") -}}
-<a href="{{ $u | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $ext }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+<a href="{{ $u | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $ext }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
 {{- /* keep no trailing newline */ -}}
