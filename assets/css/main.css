@@ -366,7 +366,28 @@ table.former { border-collapse: collapse; width: 100%; font-size: .92rem; }
 a.pill:hover { border-color: var(--link); }
 .pill-first { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .pubs.compact .pub-links { display: none; }
+/* folded years (all but the newest; see publications.html) */
+.year-toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border-radius: 4px; }
+.year-toggle:hover { color: var(--accent); }
+.year-toggle:focus-visible, .year-more:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.year-toggle .chev { transition: transform .15s; }
+.pub-year.collapsed .year-toggle .chev { transform: rotate(-90deg); }
+.year-more { display: none; font: inherit; font-size: .9rem; color: var(--link); background: none; border: 0; padding: 12px 0; cursor: pointer; }
+.year-more:hover { text-decoration: underline; }
+.pub-year.collapsed .year-more { display: block; }
+.pub-year.collapsed .pubs { display: none; }
+.filtering .pub-year.collapsed .year-more { display: none; }
+.filtering .pub-year.collapsed .pubs { display: block; }
+@media print {
+  .pub-year.collapsed .pubs { display: block; }
+  .year-more, .year-toggle .chev { display: none !important; }
+}
+@media (max-width: 820px) {
+  .pub-year.collapsed h2 { margin: .8em 0 0; }
+  .pub-year.collapsed .year-more { padding: 2px 0 6px; }
+}
 @media (min-width: 821px) {
+  .pub-year.collapsed h2 { margin-top: 10px; }
   .pub-year { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: start; border-top: 1px solid var(--line); padding-top: 4px; margin-top: 18px; }
   .pub-year h2 { position: sticky; top: 236px; margin: 12px 0 0; font-size: 2rem; font-weight: 500; color: var(--muted); line-height: 1; }
   .pub-year .pub:last-child { border-bottom: 0; }

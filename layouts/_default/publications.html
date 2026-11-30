@@ -30,11 +30,15 @@
     </nav>
   </div>
   <p id="pub-empty" class="muted" hidden>No publications match.</p>
-  {{ range $years }}
-    {{ $y := . }}
-    <section class="pub-year" id="y{{ $y }}">
-      <h2>{{ $y }}</h2>
-      <ol class="pubs">{{ range where $pubs "year" $y }}{{ partial "pub.html" . }}{{ end }}</ol>
+  {{ range $i, $y := $years }}
+    {{ $list := where $pubs "year" $y }}
+    {{ $n := len $list }}
+    <section class="pub-year{{ if $i }} foldable{{ end }}" id="y{{ $y }}">
+      <h2>{{ if $i }}<button type="button" class="year-toggle" aria-expanded="true" aria-controls="y{{ $y }}-list">{{ $y }}<svg class="chev" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>{{ else }}{{ $y }}{{ end }}</h2>
+      <div class="year-body">
+        {{ if $i }}<button type="button" class="year-more" aria-controls="y{{ $y }}-list">Show {{ $n }} {{ cond (eq $n 1) "article" "articles" }} from {{ $y }}</button>{{ end }}
+        <ol class="pubs" id="y{{ $y }}-list">{{ range $list }}{{ partial "pub.html" . }}{{ end }}</ol>
+      </div>
     </section>
   {{ end }}
   {{ with $other.preprints }}
@@ -54,13 +58,40 @@
 </div>
 <script>
 (function () {
+  // Fold all years except the newest; without JS everything stays open.
+  var folds = document.querySelectorAll('.pub-year.foldable');
+  function setOpen(sec, open) {
+    sec.classList.toggle('collapsed', !open);
+    sec.querySelector('.year-toggle').setAttribute('aria-expanded', open);
+  }
+  folds.forEach(function (sec) {
+    setOpen(sec, false);
+    sec.querySelectorAll('.year-toggle, .year-more').forEach(function (b) {
+      b.addEventListener('click', function () { setOpen(sec, sec.classList.contains('collapsed')); });
+    });
+  });
+  function openHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && t.classList.contains('foldable')) setOpen(t, true);
+  }
+  openHash(); window.addEventListener('hashchange', openHash);
+  document.querySelectorAll('.years a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (t && t.classList.contains('foldable')) setOpen(t, true);
+    });
+  });
+})();
+(function () {
   var box = document.getElementById('pub-filter'); if (!box) return;
+  var list = box.closest('.page');
   var items = document.querySelectorAll('.pub'), secs = document.querySelectorAll('.pub-year'), empty = document.getElementById('pub-empty');
   box.addEventListener('input', function () {
     var q = box.value.toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
     items.forEach(function (li) { var ok = q.every(function (w) { return li.dataset.search.indexOf(w) > -1; }); li.hidden = !ok; if (ok) shown++; });
     secs.forEach(function (s) { s.hidden = !s.querySelector('.pub:not([hidden])'); });
     empty.hidden = shown > 0;
+    list.classList.toggle('filtering', q.length > 0);  // searching shows matches in folded years too
   });
 })();
 </script>
