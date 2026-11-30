@@ -5,7 +5,7 @@ description: "Teaching of Soumyajyoti Haldar at Kiel University."
 ## Courses
 
 - **Theorie des Magnetismus** (Theory of Magnetism, Master's course) — co-taught with Prof. S. Heinze.
-- **DFT practical with QuantumATK** — experiment in the advanced physics laboratory course (Fortgeschrittenenpraktikum), introducing students to density functional theory calculations of materials.
+- **Advanced physics laboratory course** (Physikalisches Fortgeschrittenenpraktikum) — developing a computational physics course (since 2026) and a DFT practical with QuantumATK, which introduces students to density functional theory calculations of materials.
 
 ## Theses
 
