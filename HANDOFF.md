@@ -51,6 +51,7 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 | `static/images/og.jpg` | link-preview image (1200×630) for LinkedIn/Slack/WhatsApp; regenerate with `python3 tools/og/build.py` after a name/title change |
 | `static/fonts/` | self-hosted Source Serif 4 (headings) and Inter (text), SIL OFL licences included; no Google Fonts requests |
 | `layouts/partials/icon.html` | small line icons (email, scholar, orcid, code, phone, pin, group, scale) |
+| `static/.well-known/security.txt` | RFC 9116 security contact; `Contact:` points to the Contact page (no email address, in line with the no-mailto rule). `Expires:` must be renewed yearly |
 | `layouts/_default/publications.html` | Publications page: summary, filter, year sections; all years except the newest are folded by the inline script at the bottom (styles under "folded years" in main.css) |
 | `layouts/_default/research.html`, `contact.html`, `layouts/404.html` | Research cards, contact card + map, styled 404 page |
 | `static/logo.png` (header), `favicon.ico`, `favicon-32.png`, `favicon-192.png`, `favicon-768.png`, `apple-touch-icon.png` | 3D header logo and favicon: POV-Ray render of a Néel skyrmion (`tools/favicon/skyrmion.pov`; arrows coloured by m_z: red down core, white in-plane wall, blue up) on the navy tile. Regenerate all with `tools/favicon/build.sh` (needs `povray`, ImageMagick). No SVG favicon link, so browsers use the PNGs |
@@ -77,13 +78,14 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 
 ## Status
 
-Live with: soft-edged cream portrait, no mailto links anywhere (email shown as text; footer links to Contact), Research cards with figures, self-hosted fonts, banner spin texture, DOI/first-author pills and sticky year column on Publications (only the newest year is unfolded; older years open on click, via the year links/`#yYYYY` anchors, while filtering, and in print; without JS all years stay open), contact card beside map, footer icons, 404 page, link-preview image; publications from ORCID (with journal summary by impact factor), contact map (OpenStreetMap embed, no cookies), CV, research, teaching, contact, impressum, portrait, 3D skyrmion favicon (POV-Ray), light/dark mode, HTTPS.
+Live with: soft-edged cream portrait, no mailto links anywhere (email shown as text; footer links to Contact), Research cards with figures, self-hosted fonts, banner spin texture, DOI/first-author pills and sticky year column on Publications (only the newest year is unfolded; older years open on click, via the year links/`#yYYYY` anchors, while filtering, and in print; without JS all years stay open), contact card beside map, footer icons, 404 page, `security.txt`, link-preview image; publications from ORCID (with journal summary by impact factor), contact map (OpenStreetMap embed, no cookies), CV, research, teaching, contact, impressum, portrait, 3D skyrmion favicon (POV-Ray), light/dark mode, HTTPS.
 
 ## Open items
 
-0. Fill in the 2025 Impact Factor for *The Journal of Physical Chemistry A* and *Annalen der Physik* in `data/impact_factors.yaml` (currently `null`, shown as "—"), then `python3 tools/orcid.py --summary-only`. Every year after the JCR release (late June): update all values and the `source:` line.
+0. **Done** (2026-11-30): 2025 Impact Factors filled in for *J. Phys. Chem. A* (3.0) and *Annalen der Physik* (2.3). Recurring: every year after the JCR release (late June) update all values in `data/impact_factors.yaml` and the `source:` line, then `python3 tools/orcid.py --summary-only`.
 1. Review the "News" items in `content/_index.md` and the computational-physics-course line in `content/cv.md`, which may be out of date.
-2. Optional: `security.txt`. (Custom 404 page: **done**, `layouts/404.html`.)
+2. **Done**: custom 404 page (`layouts/404.html`) and `static/.well-known/security.txt`.
+3. Recurring: renew the `Expires:` date in `static/.well-known/security.txt` before **2027-11-30** (RFC 9116 wants it under a year ahead).
 
 ## Gotchas
 

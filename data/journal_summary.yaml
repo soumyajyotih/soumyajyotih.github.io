@@ -52,6 +52,10 @@ rows:
   abbrev: J. Phys. Chem. C
   count: 1
   impact_factor: 3.2
+- journal: The Journal of Physical Chemistry A
+  abbrev: J. Phys. Chem. A
+  count: 1
+  impact_factor: 3.0
 - journal: 'Journal of Physics: Condensed Matter'
   abbrev: 'J. Phys.: Condens. Matter'
   count: 1
@@ -64,6 +68,10 @@ rows:
   abbrev: Physica E
   count: 1
   impact_factor: 2.5
+- journal: Annalen der Physik
+  abbrev: Ann. Phys.
+  count: 1
+  impact_factor: 2.3
 - journal: Solid State Communications
   abbrev: Solid State Commun.
   count: 1
@@ -72,14 +80,6 @@ rows:
   abbrev: Phys. Status Solidi B
   count: 1
   impact_factor: 1.7
-- journal: Annalen der Physik
-  abbrev: Ann. Phys.
-  count: 1
-  impact_factor: null
-- journal: The Journal of Physical Chemistry A
-  abbrev: J. Phys. Chem. A
-  count: 1
-  impact_factor: null
 chips:
 - journal: Physical Review B
   abbrev: Phys. Rev. B
@@ -129,6 +129,10 @@ chips:
   abbrev: J. Phys. Chem. C
   count: 1
   impact_factor: 3.2
+- journal: The Journal of Physical Chemistry A
+  abbrev: J. Phys. Chem. A
+  count: 1
+  impact_factor: 3.0
 - journal: 'Journal of Physics: Condensed Matter'
   abbrev: 'J. Phys.: Condens. Matter'
   count: 1
@@ -141,6 +145,10 @@ chips:
   abbrev: Physica E
   count: 1
   impact_factor: 2.5
+- journal: Annalen der Physik
+  abbrev: Ann. Phys.
+  count: 1
+  impact_factor: 2.3
 - journal: Solid State Communications
   abbrev: Solid State Commun.
   count: 1
@@ -149,11 +157,3 @@ chips:
   abbrev: Phys. Status Solidi B
   count: 1
   impact_factor: 1.7
-- journal: Annalen der Physik
-  abbrev: Ann. Phys.
-  count: 1
-  impact_factor: null
-- journal: The Journal of Physical Chemistry A
-  abbrev: J. Phys. Chem. A
-  count: 1
-  impact_factor: null
