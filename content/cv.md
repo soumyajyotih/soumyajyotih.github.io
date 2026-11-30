@@ -23,7 +23,7 @@ description: "CV of Soumyajyoti Haldar: positions, education, teaching, talks, g
 ## Teaching and supervision
 
 - Co-teaching the Master's course *Theorie des Magnetismus* (with Prof. S. Heinze), Kiel University
-- Developing a computational physics course for the Department of Physics, Kiel University (since 2021)
+- Developing a computational physics course for the advanced physics laboratory course (Physikalisches Fortgeschrittenenpraktikum), Kiel University (since 2026)
 - DFT practical with QuantumATK in the advanced laboratory course (Fortgeschrittenenpraktikum), Kiel University
 - Lectures on magnetic anisotropy in the magnetism course, Kiel University (2021)
 - Visiting lecturer, computational physics for undergraduates, Central University of Rajasthan, India (2012)

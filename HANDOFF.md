@@ -83,7 +83,7 @@ Live with: soft-edged cream portrait, no mailto links anywhere (email shown as t
 ## Open items
 
 0. **Done** (2026-11-30): 2025 Impact Factors filled in for *J. Phys. Chem. A* (3.0) and *Annalen der Physik* (2.3). Recurring: every year after the JCR release (late June) update all values in `data/impact_factors.yaml` and the `source:` line, then `python3 tools/orcid.py --summary-only`.
-1. Review the "News" items in `content/_index.md` and the computational-physics-course line in `content/cv.md`, which may be out of date.
+1. **Done** (2026-11-30): News items confirmed current; CV course line updated to the advanced physics laboratory course (Physikalisches Fortgeschrittenenpraktikum), since 2026.
 2. **Done**: custom 404 page (`layouts/404.html`) and `static/.well-known/security.txt`.
 3. Recurring: renew the `Expires:` date in `static/.well-known/security.txt` before **2027-11-30** (RFC 9116 wants it under a year ahead).
 
