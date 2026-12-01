@@ -56,6 +56,9 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 | `layouts/_default/research.html`, `contact.html`, `layouts/404.html` | Research cards, contact card + map, styled 404 page |
 | `static/logo.png` (header), `favicon.ico`, `favicon-32.png`, `favicon-192.png`, `favicon-768.png`, `apple-touch-icon.png` | 3D header logo and favicon: POV-Ray render of a Néel skyrmion (`tools/favicon/skyrmion.pov`; arrows coloured by m_z: red down core, white in-plane wall, blue up) on the navy tile. Regenerate all with `tools/favicon/build.sh` (needs `povray`, ImageMagick). No SVG favicon link, so browsers use the PNGs |
 | `.github/workflows/hugo.yaml` | build and deploy workflow (Hugo 0.159.1) |
+| `.github/workflows/publications.yaml` | monthly (1st, also "Run workflow" by hand): runs `tools/orcid.py`; if anything changed, test-builds and opens/updates the PR "Publications: update from ORCID" from branch `auto/publications`. Merge it to publish; the PR body lists new titles and any journal still missing an impact factor |
+| `.github/workflows/links.yaml` | monthly (15th, also by hand): builds the site and checks all links with lychee; broken ones go into an issue labelled `broken-links`. 403/429 count as OK (publishers and Scholar block bots) |
+| `tools/itap-page/` | standalone landing page for <https://www.itap.uni-kiel.de/theo-physik/haldar/> pointing to soumyajyoti.com; plain HTML/CSS, deployed with its own `deploy.sh` (rsync), **not** by the Hugo build. Its `haldar.jpg`, logo and favicons are copies of files in `static/`: when those change, copy them over and redeploy. See its README |
 
 ## Design notes
 
@@ -78,15 +81,19 @@ git add -A && git commit -m "…" && git push         # deploys in about a minut
 
 ## Status
 
-Live with: soft-edged cream portrait, no mailto links anywhere (email shown as text; footer links to Contact), Research cards with figures, self-hosted fonts, banner spin texture, DOI/first-author pills and sticky year column on Publications (only the newest year is unfolded; older years open on click, via the year links/`#yYYYY` anchors, while filtering, and in print; without JS all years stay open), contact card beside map, footer icons, 404 page, `security.txt`, link-preview image; publications from ORCID (with journal summary by impact factor), contact map (OpenStreetMap embed, no cookies), CV, research, teaching, contact, impressum, portrait, 3D skyrmion favicon (POV-Ray), light/dark mode, HTTPS.
+Live with: soft-edged cream portrait, no mailto links anywhere (email shown as text; footer links to Contact), Research cards with figures, self-hosted fonts, banner spin texture, DOI/first-author pills and sticky year column on Publications (only the newest year is unfolded; older years open on click, via the year links/`#yYYYY` anchors, while filtering, and in print; without JS all years stay open), contact card beside map, footer icons, 404 page, `security.txt`, link-preview image; publications from ORCID (with journal summary by impact factor), contact map (OpenStreetMap embed, no cookies), CV, research, teaching, contact, impressum, portrait, 3D skyrmion favicon (POV-Ray), light/dark mode, HTTPS. Monthly automatic ORCID update PR and link check (GitHub Actions). Separate ITAP landing page in `tools/itap-page/`.
 
 ## Open items
 
-None open at the moment.
+- One-time GitHub setting so the publications workflow can open PRs: Settings → Actions → General → Workflow permissions → tick "Allow GitHub Actions to create and approve pull requests". Then test both new workflows once via Actions → (workflow) → "Run workflow".
 
 Recurring:
 - Every year after the JCR release (late June): update all values and the `source:` line in `data/impact_factors.yaml`, then `python3 tools/orcid.py --summary-only`.
 - Renew the `Expires:` date in `static/.well-known/security.txt` before **2027-11-30** (RFC 9116 wants it under a year ahead).
+
+Done (2026-12-01):
+- Scheduled workflows: monthly ORCID refresh as a PR (`publications.yaml`) and monthly link check (`links.yaml`).
+- ITAP landing page (`tools/itap-page/`) documented in the project layout.
 
 Done (2026-11-30):
 - 2025 Impact Factors for *J. Phys. Chem. A* (3.0) and *Annalen der Physik* (2.3).

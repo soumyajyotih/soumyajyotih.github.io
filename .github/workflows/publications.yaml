@@ -1,0 +1,86 @@
+# Monthly: refresh publications from ORCID (+ Crossref) with tools/orcid.py.
+# If anything changed, the site is test-built and a pull request "Publications: update from ORCID"
+# is opened (or updated) from the branch auto/publications. Merging it deploys the site.
+# One-time setup: Settings → Actions → General → Workflow permissions →
+#   tick "Allow GitHub Actions to create and approve pull requests".
+name: Update publications from ORCID
+
+on:
+  schedule:
+    - cron: "17 5 1 * *"   # 1st of each month, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: orcid-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.159.1
+      BRANCH: auto/publications
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pyyaml
+      - name: Fetch from ORCID and Crossref
+        run: python3 tools/orcid.py 2>&1 | tee "$RUNNER_TEMP/orcid.log"
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No changes."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"; git diff --stat
+          fi
+      - name: Install Hugo
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          wget -q -O hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb
+          sudo dpkg -i hugo.deb && rm hugo.deb
+      - name: Test build
+        if: steps.diff.outputs.changed == 'true'
+        run: hugo --minify --panicOnWarning -d "$RUNNER_TEMP/site-check"
+      - name: Open or update pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="$RUNNER_TEMP/body.md"
+          {
+            echo "Automatic monthly refresh with \`tools/orcid.py\`. Merging publishes the site."
+            echo
+            echo "**New or changed titles:**"
+            echo
+            git diff -U0 data/publications.yaml data/other_pubs.yaml | sed -n 's/^+.*title: /- /p'
+            echo
+            echo "**Files:**"
+            echo '```'
+            git diff --stat
+            echo '```'
+            if grep -q '^note:' "$RUNNER_TEMP/orcid.log"; then
+              echo
+              echo "**To do before merging:** add the missing impact factor(s) in \`data/impact_factors.yaml\`, then \`python3 tools/orcid.py --summary-only\`, and check \`data/journal_abbrev.yaml\`."
+              echo
+              grep '^note:' "$RUNNER_TEMP/orcid.log"
+            fi
+          } > "$body"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add data
+          git commit -q -m "Publications: update from ORCID"
+          git push -q --force origin "$BRANCH"
+          pr=$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file "$body"
+          else
+            gh pr create --base main --head "$BRANCH" --title "Publications: update from ORCID" --body-file "$body"
+          fi
