@@ -85,7 +85,7 @@ Live with: soft-edged cream portrait, no mailto links anywhere (email shown as t
 
 ## Open items
 
-- One-time GitHub setting so the publications workflow can open PRs: Settings → Actions → General → Workflow permissions → tick "Allow GitHub Actions to create and approve pull requests". Then test both new workflows once via Actions → (workflow) → "Run workflow".
+- Test the link check once: Actions → "Check links" → "Run workflow" (the publications workflow ran green on 2026-12-01).
 
 Recurring:
 - Every year after the JCR release (late June): update all values and the `source:` line in `data/impact_factors.yaml`, then `python3 tools/orcid.py --summary-only`.
@@ -94,6 +94,7 @@ Recurring:
 Done (2026-12-01):
 - Scheduled workflows: monthly ORCID refresh as a PR (`publications.yaml`) and monthly link check (`links.yaml`).
 - ITAP landing page (`tools/itap-page/`) documented in the project layout.
+- GitHub setting "Allow GitHub Actions to create and approve pull requests" is on; workflow permissions stay read-only by default (each workflow declares its own `permissions:`).
 
 Done (2026-11-30):
 - 2025 Impact Factors for *J. Phys. Chem. A* (3.0) and *Annalen der Physik* (2.3).
