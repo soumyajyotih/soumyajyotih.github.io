@@ -65,3 +65,19 @@ footer a { color: inherit; }
   .portrait { order: -1; max-width: 220px; }
   .details { grid-template-columns: 1fr; gap: 24px; }
 }
+
+/* banner: faint skyrmion-lattice spin texture, same as soumyajyoti.com */
+:root { --hero-spins: url("hero-spins.svg"); --hero-spins-opacity: .2; }
+@media (prefers-color-scheme: dark) { :root { --hero-spins: url("hero-spins-dark.svg"); --hero-spins-opacity: .14; } }
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: var(--hero-spins) right center / cover no-repeat; opacity: var(--hero-spins-opacity); pointer-events: none; }
+.hero > .wrap { position: relative; }
+@media (max-width: 760px) { .hero::before { opacity: calc(var(--hero-spins-opacity) * .5); background-position: right top; -webkit-mask-image: linear-gradient(#000 0, transparent 55%); mask-image: linear-gradient(#000 0, transparent 55%); } }
+
+/* banner: faint skyrmion-lattice spin texture, same as soumyajyoti.com */
+:root { --hero-spins: url("hero-spins.svg"); --hero-spins-opacity: .2; }
+@media (prefers-color-scheme: dark) { :root { --hero-spins: url("hero-spins-dark.svg"); --hero-spins-opacity: .14; } }
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: var(--hero-spins) right center / cover no-repeat; opacity: var(--hero-spins-opacity); pointer-events: none; }
+.hero > .wrap { position: relative; }
+@media (max-width: 760px) { .hero::before { opacity: calc(var(--hero-spins-opacity) * .5); background-position: right top; -webkit-mask-image: linear-gradient(#000 0, transparent 55%); mask-image: linear-gradient(#000 0, transparent 55%); } }

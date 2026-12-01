@@ -1,6 +1,6 @@
 # ITAP landing page
 
-Single static page for https://www.itap.uni-kiel.de/theo-physik/haldar/ that points to soumyajyoti.com.
+Single static page for https://www.itap.uni-kiel.de/theo-physik/shaldar/ that points to soumyajyoti.com.
 Plain HTML and CSS, no build step, no scripts, no external requests (fonts and images are local).
 
 ## Files

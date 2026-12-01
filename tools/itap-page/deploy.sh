@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
-# Upload the ITAP landing page to the institute web server (same setup as the group website).
-# Check the account name once Patrick has sent the details.
+# Upload the ITAP landing page to the institute web server (www4, same as the group website).
+# Uses the "haldar-web" entry in ~/.ssh/config (account shaldar).
 set -euo pipefail
-
-TARGET="haldar@www4.physik.uni-kiel.de:/dpool/www/itap/htdocs/theo-physik/haldar/"
-
+TARGET="haldar-web:/dpool/www/itap/htdocs/theo-physik/shaldar/"
 cd "$(dirname "$0")"
-# Only the site files; scripts and notes stay local.
 rsync -av --chmod=D755,F644 \
-  index.html style.css haldar.jpg logo-88.png favicon.ico favicon-32.png apple-touch-icon.png fonts \
+  index.html style.css haldar.jpg hero-spins.svg hero-spins-dark.svg logo-88.png favicon.ico favicon-32.png apple-touch-icon.png fonts \
   "$TARGET"
-
-echo "Done: https://www.itap.uni-kiel.de/theo-physik/haldar/"
+echo "Done: https://www.itap.uni-kiel.de/theo-physik/shaldar/"
