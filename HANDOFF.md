@@ -85,14 +85,14 @@ Live with: soft-edged cream portrait, no mailto links anywhere (email shown as t
 
 ## Open items
 
-- Test the link check once: Actions → "Check links" → "Run workflow" (the publications workflow ran green on 2026-12-01).
+None open at the moment.
 
 Recurring:
 - Every year after the JCR release (late June): update all values and the `source:` line in `data/impact_factors.yaml`, then `python3 tools/orcid.py --summary-only`.
 - Renew the `Expires:` date in `static/.well-known/security.txt` before **2027-11-30** (RFC 9116 wants it under a year ahead).
 
 Done (2026-12-01):
-- Scheduled workflows: monthly ORCID refresh as a PR (`publications.yaml`) and monthly link check (`links.yaml`).
+- Scheduled workflows: monthly ORCID refresh as a PR (`publications.yaml`) and monthly link check (`links.yaml`); both tested by hand, green, no broken links.
 - ITAP landing page (`tools/itap-page/`) documented in the project layout.
 - GitHub setting "Allow GitHub Actions to create and approve pull requests" is on; workflow permissions stay read-only by default (each workflow declares its own `permissions:`).
 
