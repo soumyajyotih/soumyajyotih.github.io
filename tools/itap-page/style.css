@@ -11,14 +11,25 @@
   --portrait-radius: 0; --portrait-shadow: none; --photo-dim: 1;
   --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4 Variable", "Iowan Old Style", Palatino, Georgia, serif;
+  --hero-spins: url("hero-spins.svg"); --hero-spins-opacity: .2; --show-moon: inline; --show-sun: none;
   color-scheme: light;
 }
+/* dark mode: follows the system setting unless the visitor picks a theme with the toggle */
+:root[data-theme="dark"] {
+  --ink: #e7e2d7; --muted: #a9a395; --line: #37332c; --bg: #1a1916; --bg-raised: #211f1b;
+  --heading: #f2ead9; --btn: #2f6197; --lead: #d6d0c3; --hero-a: #22201c; --hero-b: #2b2721;
+  --link: #8dbbe9; --accent: #e2706f; --shadow: rgba(0,0,0,.5);
+  --portrait-mask: none; --portrait-radius: var(--radius); --portrait-shadow: 0 10px 30px var(--shadow); --photo-dim: .9;
+  --hero-spins: url("hero-spins-dark.svg"); --hero-spins-opacity: .14; --show-moon: none; --show-sun: inline;
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ink: #e7e2d7; --muted: #a9a395; --line: #37332c; --bg: #1a1916; --bg-raised: #211f1b;
     --heading: #f2ead9; --btn: #2f6197; --lead: #d6d0c3; --hero-a: #22201c; --hero-b: #2b2721;
     --link: #8dbbe9; --accent: #e2706f; --shadow: rgba(0,0,0,.5);
     --portrait-mask: none; --portrait-radius: var(--radius); --portrait-shadow: 0 10px 30px var(--shadow); --photo-dim: .9;
+    --hero-spins: url("hero-spins-dark.svg"); --hero-spins-opacity: .14; --show-moon: none; --show-sun: inline;
     color-scheme: dark;
   }
 }
@@ -33,9 +44,17 @@ a:hover { color: var(--accent); }
 header { background: var(--bg-raised); border-bottom: 1px solid var(--line); }
 header .wrap { display: flex; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 12px; }
 header img { width: 40px; height: 40px; }
-header .inst { font-size: .9rem; color: var(--muted); line-height: 1.35; }
+header .inst { flex: 1; font-size: .9rem; color: var(--muted); line-height: 1.35; }
 header .inst a { color: inherit; text-decoration: none; }
 header .inst a:hover { color: var(--accent); }
+
+/* theme toggle, unhidden by the script */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex: none; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--heading); cursor: pointer; padding: 0; }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle .i-moon { display: var(--show-moon); }
+.theme-toggle .i-sun { display: var(--show-sun); }
 
 main { flex: 1; }
 .hero { background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); border-bottom: 1px solid var(--line); }
@@ -67,16 +86,6 @@ footer a { color: inherit; }
 }
 
 /* banner: faint skyrmion-lattice spin texture, same as soumyajyoti.com */
-:root { --hero-spins: url("hero-spins.svg"); --hero-spins-opacity: .2; }
-@media (prefers-color-scheme: dark) { :root { --hero-spins: url("hero-spins-dark.svg"); --hero-spins-opacity: .14; } }
-.hero { position: relative; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: 0; background: var(--hero-spins) right center / cover no-repeat; opacity: var(--hero-spins-opacity); pointer-events: none; }
-.hero > .wrap { position: relative; }
-@media (max-width: 760px) { .hero::before { opacity: calc(var(--hero-spins-opacity) * .5); background-position: right top; -webkit-mask-image: linear-gradient(#000 0, transparent 55%); mask-image: linear-gradient(#000 0, transparent 55%); } }
-
-/* banner: faint skyrmion-lattice spin texture, same as soumyajyoti.com */
-:root { --hero-spins: url("hero-spins.svg"); --hero-spins-opacity: .2; }
-@media (prefers-color-scheme: dark) { :root { --hero-spins: url("hero-spins-dark.svg"); --hero-spins-opacity: .14; } }
 .hero { position: relative; overflow: hidden; }
 .hero::before { content: ""; position: absolute; inset: 0; background: var(--hero-spins) right center / cover no-repeat; opacity: var(--hero-spins-opacity); pointer-events: none; }
 .hero > .wrap { position: relative; }

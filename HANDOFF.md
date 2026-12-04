@@ -91,6 +91,9 @@ Recurring:
 - Every year after the JCR release (late June): update all values and the `source:` line in `data/impact_factors.yaml`, then `python3 tools/orcid.py --summary-only`.
 - Renew the `Expires:` date in `static/.well-known/security.txt` before **2027-11-30** (RFC 9116 wants it under a year ahead).
 
+Done (2026-12-04):
+- ITAP landing page: light/dark toggle in the header (same button and script as soumyajyoti.com; without JS it follows the system setting). Duplicated spin-texture CSS block removed.
+
 Done (2026-12-01):
 - Scheduled workflows: monthly ORCID refresh as a PR (`publications.yaml`) and monthly link check (`links.yaml`); both tested by hand, green, no broken links.
 - ITAP landing page (`tools/itap-page/`) documented in the project layout.
