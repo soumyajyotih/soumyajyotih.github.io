@@ -17,3 +17,5 @@ Plain HTML and CSS, no build step, no external requests (fonts and images are lo
 ## Update
 
 Edit `index.html`, then run `./deploy.sh`. Change it only if position, office, phone or links change.
+
+After changing `style.css`, bump the `?v=` date on its link in `index.html`: the server sends no cache headers, so browsers otherwise keep the old stylesheet for hours.

@@ -93,6 +93,7 @@ Recurring:
 
 Done (2026-12-04):
 - ITAP landing page: light/dark toggle in the header (same button and script as soumyajyoti.com; without JS it follows the system setting). Duplicated spin-texture CSS block removed.
+- ITAP page: `style.css` link carries a `?v=` date (cache busting; the institute server sends no cache headers). Bump it whenever `style.css` changes.
 
 Done (2026-12-01):
 - Scheduled workflows: monthly ORCID refresh as a PR (`publications.yaml`) and monthly link check (`links.yaml`); both tested by hand, green, no broken links.
