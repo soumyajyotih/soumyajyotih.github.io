@@ -435,3 +435,6 @@ a.pill:hover { border-color: var(--link); }
   mask-image: var(--portrait-mask); mask-composite: intersect; }
 /* section headings in CV/Teaching are h2 (accessible order), styled as before */
 .prose h2 { font-size: 1.12rem; margin: 1.6em 0 .5em; clear: both; }
+/* Font Awesome icons (layouts/partials/icon.html): fixed 20×16 box so labels line up */
+.icon { width: 20px; height: 16px; }
+.footer-links .icon { width: 18px; height: 14px; }
